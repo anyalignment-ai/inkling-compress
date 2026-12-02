@@ -1,0 +1,15 @@
+# Large model weights, caches, and generated datasets
+models/
+*.gguf
+*.safetensors
+*.pt
+*.bin
+data/*.jsonl
+eval/benchmarks/*.jsonl
+
+# Runtime logs and caches
+results/evals/*.server.log
+__pycache__/
+*.pyc
+.DS_Store
+.env

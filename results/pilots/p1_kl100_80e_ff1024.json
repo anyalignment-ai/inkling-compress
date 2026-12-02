@@ -1,0 +1,75 @@
+{
+  "pilot_name": "p1_kl100_80e_ff1024",
+  "params_b": 15.194,
+  "config": {
+    "num_hidden_layers": 24,
+    "n_routed_experts": 80,
+    "moe_intermediate_size": 1024,
+    "n_layers_per_attn_res_block": 6,
+    "loop_start": 6,
+    "loop_end": 18,
+    "loop_passes": 3
+  },
+  "train_args": {
+    "steps": 100,
+    "tokens": 819200,
+    "lr": 1.5e-05,
+    "anneal_layers": [],
+    "anneal_frac": 0.55
+  },
+  "history": [
+    {
+      "tag": "step0",
+      "ce": 2.92093,
+      "ppl": 18.5585,
+      "kl": 0.46328,
+      "top1": 0.8034
+    },
+    {
+      "tag": "step25_a0",
+      "ce": 2.15723,
+      "ppl": 8.6471,
+      "kl": 0.36571,
+      "top1": 0.8153
+    },
+    {
+      "tag": "step50_a0",
+      "ce": 2.12748,
+      "ppl": 8.3937,
+      "kl": 0.34282,
+      "top1": 0.8196
+    },
+    {
+      "tag": "step75_a0",
+      "ce": 2.20419,
+      "ppl": 9.0629,
+      "kl": 0.34954,
+      "top1": 0.8088
+    },
+    {
+      "tag": "final_phys",
+      "ce": 2.13953,
+      "ppl": 8.4954,
+      "kl": 0.33918,
+      "top1": 0.8151
+    }
+  ],
+  "sanity_gen": "<|message_model|><|content_thinking|>The user wants a 1-line Python function to reverse a string. This is a simple coding request. I should provide the function clearly.\n\nA one-line Python function to reverse a string:\n```python\ndef reverse_string(s): return s[::-1]\n```\n\nOr using lambda:\n```python\nr",
+  "hf_dir": "/vol/runs/p1_kl100_80e_ff1024/hf",
+  "receipt": {
+    "timestamp": "2026-12-01T09:24:03Z",
+    "job_name": "pilot_p1_kl100_80e_ff1024",
+    "gpu": "B300",
+    "cpu": 8,
+    "memory_gib": 96,
+    "seconds": 473.97,
+    "estimated_usd": 1.0854,
+    "notes": "gpu=NVIDIA B300 SXM6 AC params=15.194B steps=100 toks=819200",
+    "metrics": {
+      "init_kl": 0.46328,
+      "final_kl": 0.33918,
+      "final_top1": 0.8151
+    },
+    "cumulative_usd": 3.0609
+  }
+}

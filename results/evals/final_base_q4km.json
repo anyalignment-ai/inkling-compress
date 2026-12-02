@@ -1,0 +1,1637 @@
+{
+  "name": "final_base_q4km",
+  "model_path": "/Users/jake/.lmstudio/models/lmstudio-community/Inkling-2-Mini-GGUF/Inkling-2-Mini-Q4_K_M.gguf",
+  "file_gib": 16.278,
+  "effort": "low",
+  "rss_idle_gib": 19.206,
+  "rss_peak_gib": 29.946,
+  "llama_bench": {},
+  "humaneval_plus": {
+    "n": 164,
+    "passed": 145,
+    "pass_at_1": 0.8841,
+    "avg_toks": 472.7,
+    "elapsed_s": 1189.5
+  },
+  "mbpp_plus": {
+    "n": 64,
+    "passed": 53,
+    "pass_at_1": 0.8281,
+    "avg_toks": 333.3,
+    "elapsed_s": 326.3
+  },
+  "xlam_tools": {
+    "n": 80,
+    "exact_acc": 0.8,
+    "name_acc": 0.95,
+    "json_valid": 0.9875,
+    "elapsed_s": 316.3
+  },
+  "agent_bench": {
+    "skipped": true
+  },
+  "composite_avg": 0.8374,
+  "details": {
+    "humaneval_plus": [
+      {
+        "task_id": "HumanEval/0",
+        "passed": true,
+        "err": "",
+        "toks": 378,
+        "s": 21.76
+      },
+      {
+        "task_id": "HumanEval/1",
+        "passed": true,
+        "err": "",
+        "toks": 402,
+        "s": 23.69
+      },
+      {
+        "task_id": "HumanEval/2",
+        "passed": true,
+        "err": "",
+        "toks": 208,
+        "s": 11.37
+      },
+      {
+        "task_id": "HumanEval/3",
+        "passed": true,
+        "err": "",
+        "toks": 219,
+        "s": 12.52
+      },
+      {
+        "task_id": "HumanEval/4",
+        "passed": true,
+        "err": "",
+        "toks": 263,
+        "s": 16.89
+      },
+      {
+        "task_id": "HumanEval/5",
+        "passed": true,
+        "err": "",
+        "toks": 306,
+        "s": 19.29
+      },
+      {
+        "task_id": "HumanEval/6",
+        "passed": true,
+        "err": "",
+        "toks": 372,
+        "s": 23.55
+      },
+      {
+        "task_id": "HumanEval/7",
+        "passed": true,
+        "err": "",
+        "toks": 190,
+        "s": 12.34
+      },
+      {
+        "task_id": "HumanEval/8",
+        "passed": true,
+        "err": "",
+        "toks": 345,
+        "s": 21.3
+      },
+      {
+        "task_id": "HumanEval/9",
+        "passed": true,
+        "err": "",
+        "toks": 338,
+        "s": 20.88
+      },
+      {
+        "task_id": "HumanEval/10",
+        "passed": false,
+        "err": "palindrome)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpgz5y_8sd.py\", line 76, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpgz5y_8sd.py\", line 69, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 788,
+        "s": 48.34
+      },
+      {
+        "task_id": "HumanEval/11",
+        "passed": true,
+        "err": "",
+        "toks": 445,
+        "s": 26.61
+      },
+      {
+        "task_id": "HumanEval/12",
+        "passed": true,
+        "err": "",
+        "toks": 264,
+        "s": 15.56
+      },
+      {
+        "task_id": "HumanEval/13",
+        "passed": true,
+        "err": "",
+        "toks": 227,
+        "s": 13.29
+      },
+      {
+        "task_id": "HumanEval/14",
+        "passed": true,
+        "err": "",
+        "toks": 209,
+        "s": 12.69
+      },
+      {
+        "task_id": "HumanEval/15",
+        "passed": true,
+        "err": "",
+        "toks": 206,
+        "s": 15.74
+      },
+      {
+        "task_id": "HumanEval/16",
+        "passed": true,
+        "err": "",
+        "toks": 180,
+        "s": 12.35
+      },
+      {
+        "task_id": "HumanEval/17",
+        "passed": true,
+        "err": "",
+        "toks": 527,
+        "s": 32.7
+      },
+      {
+        "task_id": "HumanEval/18",
+        "passed": true,
+        "err": "",
+        "toks": 565,
+        "s": 34.37
+      },
+      {
+        "task_id": "HumanEval/19",
+        "passed": true,
+        "err": "",
+        "toks": 325,
+        "s": 18.96
+      },
+      {
+        "task_id": "HumanEval/20",
+        "passed": true,
+        "err": "",
+        "toks": 461,
+        "s": 27.65
+      },
+      {
+        "task_id": "HumanEval/21",
+        "passed": true,
+        "err": "",
+        "toks": 451,
+        "s": 27.36
+      },
+      {
+        "task_id": "HumanEval/22",
+        "passed": false,
+        "err": "r_integers)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp4g9m6dfx.py\", line 55, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp4g9m6dfx.py\", line 48, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 436,
+        "s": 26.37
+      },
+      {
+        "task_id": "HumanEval/23",
+        "passed": true,
+        "err": "",
+        "toks": 102,
+        "s": 6.5
+      },
+      {
+        "task_id": "HumanEval/24",
+        "passed": true,
+        "err": "",
+        "toks": 447,
+        "s": 26.38
+      },
+      {
+        "task_id": "HumanEval/25",
+        "passed": true,
+        "err": "",
+        "toks": 421,
+        "s": 24.99
+      },
+      {
+        "task_id": "HumanEval/26",
+        "passed": true,
+        "err": "",
+        "toks": 326,
+        "s": 20.28
+      },
+      {
+        "task_id": "HumanEval/27",
+        "passed": true,
+        "err": "",
+        "toks": 138,
+        "s": 9.01
+      },
+      {
+        "task_id": "HumanEval/28",
+        "passed": true,
+        "err": "",
+        "toks": 171,
+        "s": 11.57
+      },
+      {
+        "task_id": "HumanEval/29",
+        "passed": true,
+        "err": "",
+        "toks": 273,
+        "s": 18.27
+      },
+      {
+        "task_id": "HumanEval/30",
+        "passed": true,
+        "err": "",
+        "toks": 227,
+        "s": 14.57
+      },
+      {
+        "task_id": "HumanEval/31",
+        "passed": true,
+        "err": "",
+        "toks": 261,
+        "s": 16.85
+      },
+      {
+        "task_id": "HumanEval/32",
+        "passed": false,
+        "err": "T/tmpmab736mg.py\", line 102, in <module>\n    check(find_zero)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpmab736mg.py\", line 99, in check\n    assert _poly(*candidate(*inp), inp) <= 0.0001\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Value after * must be an iterable, not float\n",
+        "toks": 1381,
+        "s": 81.76
+      },
+      {
+        "task_id": "HumanEval/33",
+        "passed": true,
+        "err": "",
+        "toks": 431,
+        "s": 26.43
+      },
+      {
+        "task_id": "HumanEval/34",
+        "passed": true,
+        "err": "",
+        "toks": 166,
+        "s": 10.15
+      },
+      {
+        "task_id": "HumanEval/35",
+        "passed": true,
+        "err": "",
+        "toks": 184,
+        "s": 11.29
+      },
+      {
+        "task_id": "HumanEval/36",
+        "passed": false,
+        "err": "(fizz_buzz)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp8l_gjd8y.py\", line 45, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp8l_gjd8y.py\", line 38, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 2048,
+        "s": 123.01
+      },
+      {
+        "task_id": "HumanEval/37",
+        "passed": true,
+        "err": "",
+        "toks": 366,
+        "s": 21.5
+      },
+      {
+        "task_id": "HumanEval/38",
+        "passed": true,
+        "err": "",
+        "toks": 643,
+        "s": 37.02
+      },
+      {
+        "task_id": "HumanEval/39",
+        "passed": false,
+        "err": "TIMEOUT",
+        "toks": 614,
+        "s": 44.29
+      },
+      {
+        "task_id": "HumanEval/40",
+        "passed": true,
+        "err": "",
+        "toks": 481,
+        "s": 30.56
+      },
+      {
+        "task_id": "HumanEval/41",
+        "passed": true,
+        "err": "",
+        "toks": 711,
+        "s": 43.8
+      },
+      {
+        "task_id": "HumanEval/42",
+        "passed": true,
+        "err": "",
+        "toks": 180,
+        "s": 11.5
+      },
+      {
+        "task_id": "HumanEval/43",
+        "passed": true,
+        "err": "",
+        "toks": 580,
+        "s": 34.78
+      },
+      {
+        "task_id": "HumanEval/44",
+        "passed": true,
+        "err": "",
+        "toks": 461,
+        "s": 26.67
+      },
+      {
+        "task_id": "HumanEval/45",
+        "passed": true,
+        "err": "",
+        "toks": 170,
+        "s": 11.2
+      },
+      {
+        "task_id": "HumanEval/46",
+        "passed": true,
+        "err": "",
+        "toks": 845,
+        "s": 51.21
+      },
+      {
+        "task_id": "HumanEval/47",
+        "passed": true,
+        "err": "",
+        "toks": 757,
+        "s": 45.98
+      },
+      {
+        "task_id": "HumanEval/48",
+        "passed": true,
+        "err": "",
+        "toks": 192,
+        "s": 11.62
+      },
+      {
+        "task_id": "HumanEval/49",
+        "passed": true,
+        "err": "",
+        "toks": 201,
+        "s": 12.07
+      },
+      {
+        "task_id": "HumanEval/50",
+        "passed": true,
+        "err": "",
+        "toks": 377,
+        "s": 22.25
+      },
+      {
+        "task_id": "HumanEval/51",
+        "passed": true,
+        "err": "",
+        "toks": 261,
+        "s": 14.8
+      },
+      {
+        "task_id": "HumanEval/52",
+        "passed": true,
+        "err": "",
+        "toks": 213,
+        "s": 14.37
+      },
+      {
+        "task_id": "HumanEval/53",
+        "passed": true,
+        "err": "",
+        "toks": 119,
+        "s": 7.01
+      },
+      {
+        "task_id": "HumanEval/54",
+        "passed": true,
+        "err": "",
+        "toks": 643,
+        "s": 38.97
+      },
+      {
+        "task_id": "HumanEval/55",
+        "passed": true,
+        "err": "",
+        "toks": 225,
+        "s": 13.52
+      },
+      {
+        "task_id": "HumanEval/56",
+        "passed": true,
+        "err": "",
+        "toks": 373,
+        "s": 22.08
+      },
+      {
+        "task_id": "HumanEval/57",
+        "passed": true,
+        "err": "",
+        "toks": 340,
+        "s": 19.42
+      },
+      {
+        "task_id": "HumanEval/58",
+        "passed": true,
+        "err": "",
+        "toks": 235,
+        "s": 14.34
+      },
+      {
+        "task_id": "HumanEval/59",
+        "passed": true,
+        "err": "",
+        "toks": 371,
+        "s": 23.48
+      },
+      {
+        "task_id": "HumanEval/60",
+        "passed": true,
+        "err": "",
+        "toks": 230,
+        "s": 14.29
+      },
+      {
+        "task_id": "HumanEval/61",
+        "passed": true,
+        "err": "",
+        "toks": 257,
+        "s": 15.79
+      },
+      {
+        "task_id": "HumanEval/62",
+        "passed": true,
+        "err": "",
+        "toks": 255,
+        "s": 16.44
+      },
+      {
+        "task_id": "HumanEval/63",
+        "passed": true,
+        "err": "",
+        "toks": 496,
+        "s": 32.02
+      },
+      {
+        "task_id": "HumanEval/64",
+        "passed": true,
+        "err": "",
+        "toks": 260,
+        "s": 16.51
+      },
+      {
+        "task_id": "HumanEval/65",
+        "passed": true,
+        "err": "",
+        "toks": 488,
+        "s": 31.69
+      },
+      {
+        "task_id": "HumanEval/66",
+        "passed": true,
+        "err": "",
+        "toks": 178,
+        "s": 11.82
+      },
+      {
+        "task_id": "HumanEval/67",
+        "passed": true,
+        "err": "",
+        "toks": 197,
+        "s": 13.63
+      },
+      {
+        "task_id": "HumanEval/68",
+        "passed": true,
+        "err": "",
+        "toks": 295,
+        "s": 19.05
+      },
+      {
+        "task_id": "HumanEval/69",
+        "passed": true,
+        "err": "",
+        "toks": 512,
+        "s": 32.18
+      },
+      {
+        "task_id": "HumanEval/70",
+        "passed": true,
+        "err": "",
+        "toks": 383,
+        "s": 23.65
+      },
+      {
+        "task_id": "HumanEval/71",
+        "passed": true,
+        "err": "",
+        "toks": 669,
+        "s": 39.69
+      },
+      {
+        "task_id": "HumanEval/72",
+        "passed": true,
+        "err": "",
+        "toks": 122,
+        "s": 7.66
+      },
+      {
+        "task_id": "HumanEval/73",
+        "passed": true,
+        "err": "",
+        "toks": 424,
+        "s": 25.55
+      },
+      {
+        "task_id": "HumanEval/74",
+        "passed": true,
+        "err": "",
+        "toks": 430,
+        "s": 25.78
+      },
+      {
+        "task_id": "HumanEval/75",
+        "passed": true,
+        "err": "",
+        "toks": 409,
+        "s": 24.8
+      },
+      {
+        "task_id": "HumanEval/76",
+        "passed": false,
+        "err": "mple_power)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpzlcnokl8.py\", line 64, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpzlcnokl8.py\", line 57, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 1064,
+        "s": 63.39
+      },
+      {
+        "task_id": "HumanEval/77",
+        "passed": true,
+        "err": "",
+        "toks": 637,
+        "s": 38.2
+      },
+      {
+        "task_id": "HumanEval/78",
+        "passed": true,
+        "err": "",
+        "toks": 147,
+        "s": 9.6
+      },
+      {
+        "task_id": "HumanEval/79",
+        "passed": true,
+        "err": "",
+        "toks": 276,
+        "s": 16.13
+      },
+      {
+        "task_id": "HumanEval/80",
+        "passed": true,
+        "err": "",
+        "toks": 383,
+        "s": 22.39
+      },
+      {
+        "task_id": "HumanEval/81",
+        "passed": true,
+        "err": "",
+        "toks": 832,
+        "s": 48.1
+      },
+      {
+        "task_id": "HumanEval/82",
+        "passed": true,
+        "err": "",
+        "toks": 310,
+        "s": 17.79
+      },
+      {
+        "task_id": "HumanEval/83",
+        "passed": true,
+        "err": "",
+        "toks": 617,
+        "s": 40.25
+      },
+      {
+        "task_id": "HumanEval/84",
+        "passed": true,
+        "err": "",
+        "toks": 910,
+        "s": 55.34
+      },
+      {
+        "task_id": "HumanEval/85",
+        "passed": true,
+        "err": "",
+        "toks": 344,
+        "s": 21.49
+      },
+      {
+        "task_id": "HumanEval/86",
+        "passed": false,
+        "err": "ti_shuffle)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpyvstab71.py\", line 63, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpyvstab71.py\", line 56, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 526,
+        "s": 32.9
+      },
+      {
+        "task_id": "HumanEval/87",
+        "passed": true,
+        "err": "",
+        "toks": 318,
+        "s": 18.97
+      },
+      {
+        "task_id": "HumanEval/88",
+        "passed": true,
+        "err": "",
+        "toks": 273,
+        "s": 16.29
+      },
+      {
+        "task_id": "HumanEval/89",
+        "passed": true,
+        "err": "",
+        "toks": 698,
+        "s": 42.45
+      },
+      {
+        "task_id": "HumanEval/90",
+        "passed": true,
+        "err": "",
+        "toks": 354,
+        "s": 20.97
+      },
+      {
+        "task_id": "HumanEval/91",
+        "passed": false,
+        "err": "k(is_bored)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpptgcyjky.py\", line 67, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpptgcyjky.py\", line 60, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 522,
+        "s": 29.94
+      },
+      {
+        "task_id": "HumanEval/92",
+        "passed": true,
+        "err": "",
+        "toks": 473,
+        "s": 27.67
+      },
+      {
+        "task_id": "HumanEval/93",
+        "passed": false,
+        "err": "eck(encode)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpz_6a2erm.py\", line 80, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpz_6a2erm.py\", line 73, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 1480,
+        "s": 87.68
+      },
+      {
+        "task_id": "HumanEval/94",
+        "passed": true,
+        "err": "",
+        "toks": 889,
+        "s": 54.65
+      },
+      {
+        "task_id": "HumanEval/95",
+        "passed": true,
+        "err": "",
+        "toks": 325,
+        "s": 19.09
+      },
+      {
+        "task_id": "HumanEval/96",
+        "passed": true,
+        "err": "",
+        "toks": 522,
+        "s": 30.23
+      },
+      {
+        "task_id": "HumanEval/97",
+        "passed": true,
+        "err": "",
+        "toks": 149,
+        "s": 8.81
+      },
+      {
+        "task_id": "HumanEval/98",
+        "passed": true,
+        "err": "",
+        "toks": 309,
+        "s": 18.33
+      },
+      {
+        "task_id": "HumanEval/99",
+        "passed": false,
+        "err": "ck (most recent call last):\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpv9ta3t2e.py\", line 21, in <module>\n    from decimal import Decimal, ROUND_HALF_AWAY_FROM_ZERO\nImportError: cannot import name 'ROUND_HALF_AWAY_FROM_ZERO' from 'decimal' (/opt/anaconda3/lib/python3.12/decimal.py)\n",
+        "toks": 297,
+        "s": 17.74
+      },
+      {
+        "task_id": "HumanEval/100",
+        "passed": true,
+        "err": "",
+        "toks": 430,
+        "s": 26.7
+      },
+      {
+        "task_id": "HumanEval/101",
+        "passed": true,
+        "err": "",
+        "toks": 115,
+        "s": 7.55
+      },
+      {
+        "task_id": "HumanEval/102",
+        "passed": true,
+        "err": "",
+        "toks": 449,
+        "s": 27.36
+      },
+      {
+        "task_id": "HumanEval/103",
+        "passed": true,
+        "err": "",
+        "toks": 806,
+        "s": 47.26
+      },
+      {
+        "task_id": "HumanEval/104",
+        "passed": true,
+        "err": "",
+        "toks": 291,
+        "s": 17.86
+      },
+      {
+        "task_id": "HumanEval/105",
+        "passed": true,
+        "err": "",
+        "toks": 832,
+        "s": 49.76
+      },
+      {
+        "task_id": "HumanEval/106",
+        "passed": true,
+        "err": "",
+        "toks": 463,
+        "s": 27.14
+      },
+      {
+        "task_id": "HumanEval/107",
+        "passed": true,
+        "err": "",
+        "toks": 395,
+        "s": 24.0
+      },
+      {
+        "task_id": "HumanEval/108",
+        "passed": false,
+        "err": "count_nums)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpanpmmz69.py\", line 60, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpanpmmz69.py\", line 53, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 382,
+        "s": 24.68
+      },
+      {
+        "task_id": "HumanEval/109",
+        "passed": true,
+        "err": "",
+        "toks": 310,
+        "s": 19.43
+      },
+      {
+        "task_id": "HumanEval/110",
+        "passed": true,
+        "err": "",
+        "toks": 493,
+        "s": 31.27
+      },
+      {
+        "task_id": "HumanEval/111",
+        "passed": true,
+        "err": "",
+        "toks": 218,
+        "s": 13.98
+      },
+      {
+        "task_id": "HumanEval/112",
+        "passed": true,
+        "err": "",
+        "toks": 232,
+        "s": 14.53
+      },
+      {
+        "task_id": "HumanEval/113",
+        "passed": true,
+        "err": "",
+        "toks": 735,
+        "s": 43.46
+      },
+      {
+        "task_id": "HumanEval/114",
+        "passed": true,
+        "err": "",
+        "toks": 245,
+        "s": 15.51
+      },
+      {
+        "task_id": "HumanEval/115",
+        "passed": true,
+        "err": "",
+        "toks": 577,
+        "s": 34.49
+      },
+      {
+        "task_id": "HumanEval/116",
+        "passed": false,
+        "err": "sort_array)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpgohqfw_w.py\", line 46, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpgohqfw_w.py\", line 39, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 2048,
+        "s": 122.98
+      },
+      {
+        "task_id": "HumanEval/117",
+        "passed": true,
+        "err": "",
+        "toks": 429,
+        "s": 25.6
+      },
+      {
+        "task_id": "HumanEval/118",
+        "passed": false,
+        "err": "\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp563rqdvi.py\", line 21, in get_closest_vowel\n    if word[i] in vowels and word[i - 1] not in vowels and word[i + 1] not in vowels:\n                                                           ~~~~^^^^^^^\nIndexError: string index out of range\n",
+        "toks": 664,
+        "s": 40.52
+      },
+      {
+        "task_id": "HumanEval/119",
+        "passed": true,
+        "err": "",
+        "toks": 455,
+        "s": 26.92
+      },
+      {
+        "task_id": "HumanEval/120",
+        "passed": true,
+        "err": "",
+        "toks": 234,
+        "s": 13.64
+      },
+      {
+        "task_id": "HumanEval/121",
+        "passed": true,
+        "err": "",
+        "toks": 218,
+        "s": 13.22
+      },
+      {
+        "task_id": "HumanEval/122",
+        "passed": true,
+        "err": "",
+        "toks": 281,
+        "s": 18.08
+      },
+      {
+        "task_id": "HumanEval/123",
+        "passed": true,
+        "err": "",
+        "toks": 296,
+        "s": 18.89
+      },
+      {
+        "task_id": "HumanEval/124",
+        "passed": true,
+        "err": "",
+        "toks": 526,
+        "s": 31.62
+      },
+      {
+        "task_id": "HumanEval/125",
+        "passed": false,
+        "err": "plit_words)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp7tl659dy.py\", line 61, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp7tl659dy.py\", line 54, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 708,
+        "s": 42.29
+      },
+      {
+        "task_id": "HumanEval/126",
+        "passed": true,
+        "err": "",
+        "toks": 496,
+        "s": 29.32
+      },
+      {
+        "task_id": "HumanEval/127",
+        "passed": true,
+        "err": "",
+        "toks": 614,
+        "s": 37.83
+      },
+      {
+        "task_id": "HumanEval/128",
+        "passed": true,
+        "err": "",
+        "toks": 413,
+        "s": 25.39
+      },
+      {
+        "task_id": "HumanEval/129",
+        "passed": true,
+        "err": "",
+        "toks": 1086,
+        "s": 64.13
+      },
+      {
+        "task_id": "HumanEval/130",
+        "passed": true,
+        "err": "",
+        "toks": 955,
+        "s": 56.98
+      },
+      {
+        "task_id": "HumanEval/131",
+        "passed": true,
+        "err": "",
+        "toks": 309,
+        "s": 17.92
+      },
+      {
+        "task_id": "HumanEval/132",
+        "passed": false,
+        "err": "(is_nested)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpgyr368fg.py\", line 65, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpgyr368fg.py\", line 58, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 1861,
+        "s": 107.08
+      },
+      {
+        "task_id": "HumanEval/133",
+        "passed": true,
+        "err": "",
+        "toks": 200,
+        "s": 11.77
+      },
+      {
+        "task_id": "HumanEval/134",
+        "passed": true,
+        "err": "",
+        "toks": 1533,
+        "s": 90.72
+      },
+      {
+        "task_id": "HumanEval/135",
+        "passed": true,
+        "err": "",
+        "toks": 322,
+        "s": 18.94
+      },
+      {
+        "task_id": "HumanEval/136",
+        "passed": true,
+        "err": "",
+        "toks": 444,
+        "s": 25.6
+      },
+      {
+        "task_id": "HumanEval/137",
+        "passed": true,
+        "err": "",
+        "toks": 593,
+        "s": 34.5
+      },
+      {
+        "task_id": "HumanEval/138",
+        "passed": true,
+        "err": "",
+        "toks": 351,
+        "s": 20.0
+      },
+      {
+        "task_id": "HumanEval/139",
+        "passed": true,
+        "err": "",
+        "toks": 258,
+        "s": 23.12
+      },
+      {
+        "task_id": "HumanEval/140",
+        "passed": true,
+        "err": "",
+        "toks": 467,
+        "s": 29.41
+      },
+      {
+        "task_id": "HumanEval/141",
+        "passed": false,
+        "err": "name_check)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp9nr_ahbq.py\", line 63, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp9nr_ahbq.py\", line 56, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 562,
+        "s": 36.35
+      },
+      {
+        "task_id": "HumanEval/142",
+        "passed": true,
+        "err": "",
+        "toks": 388,
+        "s": 23.69
+      },
+      {
+        "task_id": "HumanEval/143",
+        "passed": true,
+        "err": "",
+        "toks": 226,
+        "s": 13.56
+      },
+      {
+        "task_id": "HumanEval/144",
+        "passed": true,
+        "err": "",
+        "toks": 220,
+        "s": 13.82
+      },
+      {
+        "task_id": "HumanEval/145",
+        "passed": false,
+        "err": "_by_points)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpoimup9z1.py\", line 46, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpoimup9z1.py\", line 39, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 2048,
+        "s": 120.6
+      },
+      {
+        "task_id": "HumanEval/146",
+        "passed": true,
+        "err": "",
+        "toks": 824,
+        "s": 47.72
+      },
+      {
+        "task_id": "HumanEval/147",
+        "passed": true,
+        "err": "",
+        "toks": 676,
+        "s": 38.62
+      },
+      {
+        "task_id": "HumanEval/148",
+        "passed": true,
+        "err": "",
+        "toks": 465,
+        "s": 25.71
+      },
+      {
+        "task_id": "HumanEval/149",
+        "passed": true,
+        "err": "",
+        "toks": 365,
+        "s": 22.86
+      },
+      {
+        "task_id": "HumanEval/150",
+        "passed": true,
+        "err": "",
+        "toks": 219,
+        "s": 13.3
+      },
+      {
+        "task_id": "HumanEval/151",
+        "passed": false,
+        "err": "difference)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpy5mwxjjk.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpy5mwxjjk.py\", line 50, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 406,
+        "s": 25.4
+      },
+      {
+        "task_id": "HumanEval/152",
+        "passed": true,
+        "err": "",
+        "toks": 205,
+        "s": 13.09
+      },
+      {
+        "task_id": "HumanEval/153",
+        "passed": true,
+        "err": "",
+        "toks": 504,
+        "s": 29.69
+      },
+      {
+        "task_id": "HumanEval/154",
+        "passed": false,
+        "err": "tern_check)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpk3jxrue1.py\", line 45, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpk3jxrue1.py\", line 38, in assertion\n    assert exact_match\n           ^^^^^^^^^^^\nAssertionError\n",
+        "toks": 2048,
+        "s": 114.46
+      },
+      {
+        "task_id": "HumanEval/155",
+        "passed": true,
+        "err": "",
+        "toks": 276,
+        "s": 16.23
+      },
+      {
+        "task_id": "HumanEval/156",
+        "passed": true,
+        "err": "",
+        "toks": 674,
+        "s": 40.0
+      },
+      {
+        "task_id": "HumanEval/157",
+        "passed": true,
+        "err": "",
+        "toks": 336,
+        "s": 19.21
+      },
+      {
+        "task_id": "HumanEval/158",
+        "passed": true,
+        "err": "",
+        "toks": 424,
+        "s": 26.46
+      },
+      {
+        "task_id": "HumanEval/159",
+        "passed": true,
+        "err": "",
+        "toks": 186,
+        "s": 12.13
+      },
+      {
+        "task_id": "HumanEval/160",
+        "passed": true,
+        "err": "",
+        "toks": 313,
+        "s": 19.19
+      },
+      {
+        "task_id": "HumanEval/161",
+        "passed": true,
+        "err": "",
+        "toks": 313,
+        "s": 18.93
+      },
+      {
+        "task_id": "HumanEval/162",
+        "passed": true,
+        "err": "",
+        "toks": 193,
+        "s": 12.26
+      },
+      {
+        "task_id": "HumanEval/163",
+        "passed": true,
+        "err": "",
+        "toks": 619,
+        "s": 33.89
+      }
+    ],
+    "mbpp_plus": [
+      {
+        "task_id": 14,
+        "passed": true,
+        "err": "",
+        "toks": 151,
+        "s": 9.13
+      },
+      {
+        "task_id": 61,
+        "passed": true,
+        "err": "",
+        "toks": 410,
+        "s": 24.39
+      },
+      {
+        "task_id": 67,
+        "passed": true,
+        "err": "",
+        "toks": 345,
+        "s": 20.55
+      },
+      {
+        "task_id": 71,
+        "passed": true,
+        "err": "",
+        "toks": 268,
+        "s": 15.86
+      },
+      {
+        "task_id": 74,
+        "passed": false,
+        "err": "ssh0000gn/T/tmpz28v6rvd.py\", line 38, in <module>\n    assertion(is_samepatterns(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpz28v6rvd.py\", line 32, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: False, exp: True\n",
+        "toks": 438,
+        "s": 27.04
+      },
+      {
+        "task_id": 75,
+        "passed": true,
+        "err": "",
+        "toks": 192,
+        "s": 12.03
+      },
+      {
+        "task_id": 86,
+        "passed": true,
+        "err": "",
+        "toks": 127,
+        "s": 8.53
+      },
+      {
+        "task_id": 95,
+        "passed": true,
+        "err": "",
+        "toks": 144,
+        "s": 9.48
+      },
+      {
+        "task_id": 96,
+        "passed": true,
+        "err": "",
+        "toks": 398,
+        "s": 23.66
+      },
+      {
+        "task_id": 99,
+        "passed": true,
+        "err": "",
+        "toks": 236,
+        "s": 13.96
+      },
+      {
+        "task_id": 101,
+        "passed": true,
+        "err": "",
+        "toks": 271,
+        "s": 15.51
+      },
+      {
+        "task_id": 113,
+        "passed": false,
+        "err": "_zssh0000gn/T/tmpt5gfcpzo.py\", line 36, in <module>\n    assertion(check_integer(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpt5gfcpzo.py\", line 30, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: False, exp: None\n",
+        "toks": 323,
+        "s": 18.71
+      },
+      {
+        "task_id": 118,
+        "passed": true,
+        "err": "",
+        "toks": 252,
+        "s": 15.11
+      },
+      {
+        "task_id": 128,
+        "passed": true,
+        "err": "",
+        "toks": 218,
+        "s": 14.37
+      },
+      {
+        "task_id": 133,
+        "passed": true,
+        "err": "",
+        "toks": 135,
+        "s": 8.69
+      },
+      {
+        "task_id": 139,
+        "passed": true,
+        "err": "",
+        "toks": 128,
+        "s": 8.34
+      },
+      {
+        "task_id": 141,
+        "passed": true,
+        "err": "",
+        "toks": 229,
+        "s": 14.4
+      },
+      {
+        "task_id": 142,
+        "passed": true,
+        "err": "",
+        "toks": 558,
+        "s": 32.15
+      },
+      {
+        "task_id": 165,
+        "passed": true,
+        "err": "",
+        "toks": 662,
+        "s": 38.46
+      },
+      {
+        "task_id": 168,
+        "passed": true,
+        "err": "",
+        "toks": 68,
+        "s": 4.11
+      },
+      {
+        "task_id": 171,
+        "passed": true,
+        "err": "",
+        "toks": 91,
+        "s": 5.78
+      },
+      {
+        "task_id": 278,
+        "passed": false,
+        "err": "_zssh0000gn/T/tmp45n__p6a.py\", line 35, in <module>\n    assertion(count_first_elements(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp45n__p6a.py\", line 29, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: 0, exp: 5\n",
+        "toks": 387,
+        "s": 21.83
+      },
+      {
+        "task_id": 279,
+        "passed": true,
+        "err": "",
+        "toks": 408,
+        "s": 22.85
+      },
+      {
+        "task_id": 285,
+        "passed": true,
+        "err": "",
+        "toks": 179,
+        "s": 11.56
+      },
+      {
+        "task_id": 293,
+        "passed": true,
+        "err": "",
+        "toks": 193,
+        "s": 12.45
+      },
+      {
+        "task_id": 392,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp7ki9qk85.py\", line 30, in <module>\n    assertion(get_max_sum(*inp), exp, 0)\n              ^^^^^^^^^^^\nNameError: name 'get_max_sum' is not defined\n",
+        "toks": 2048,
+        "s": 122.52
+      },
+      {
+        "task_id": 425,
+        "passed": true,
+        "err": "",
+        "toks": 149,
+        "s": 9.74
+      },
+      {
+        "task_id": 426,
+        "passed": true,
+        "err": "",
+        "toks": 130,
+        "s": 8.53
+      },
+      {
+        "task_id": 428,
+        "passed": true,
+        "err": "",
+        "toks": 385,
+        "s": 23.09
+      },
+      {
+        "task_id": 436,
+        "passed": true,
+        "err": "",
+        "toks": 74,
+        "s": 5.0
+      },
+      {
+        "task_id": 440,
+        "passed": false,
+        "err": "qh.py\", line 38, in <module>\n    assertion(find_adverb_position(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpv2d1oyqh.py\", line 32, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: None, exp: (0, 10, 'awaquickly')\n",
+        "toks": 501,
+        "s": 29.5
+      },
+      {
+        "task_id": 470,
+        "passed": true,
+        "err": "",
+        "toks": 159,
+        "s": 9.18
+      },
+      {
+        "task_id": 471,
+        "passed": true,
+        "err": "",
+        "toks": 247,
+        "s": 14.53
+      },
+      {
+        "task_id": 473,
+        "passed": true,
+        "err": "",
+        "toks": 608,
+        "s": 35.31
+      },
+      {
+        "task_id": 555,
+        "passed": true,
+        "err": "",
+        "toks": 181,
+        "s": 11.16
+      },
+      {
+        "task_id": 557,
+        "passed": true,
+        "err": "",
+        "toks": 71,
+        "s": 4.29
+      },
+      {
+        "task_id": 559,
+        "passed": false,
+        "err": "fs_zssh0000gn/T/tmpf6bmq236.py\", line 41, in <module>\n    assertion(max_sub_array_sum(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpf6bmq236.py\", line 35, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: -1, exp: 0\n",
+        "toks": 603,
+        "s": 35.41
+      },
+      {
+        "task_id": 581,
+        "passed": true,
+        "err": "",
+        "toks": 511,
+        "s": 29.5
+      },
+      {
+        "task_id": 585,
+        "passed": true,
+        "err": "",
+        "toks": 176,
+        "s": 10.52
+      },
+      {
+        "task_id": 589,
+        "passed": false,
+        "err": "0, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp48ix_ih3.py\", line 7, in perfect_squares\n    lo = math.isqrt(start)\n         ^^^^^^^^^^^^^^^^^\nValueError: isqrt() argument must be nonnegative\n",
+        "toks": 377,
+        "s": 22.2
+      },
+      {
+        "task_id": 592,
+        "passed": true,
+        "err": "",
+        "toks": 324,
+        "s": 19.39
+      },
+      {
+        "task_id": 593,
+        "passed": false,
+        "err": "ssh0000gn/T/tmp44kzqyfa.py\", line 32, in <module>\n    assertion(removezero_ip(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp44kzqyfa.py\", line 26, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: 0.0.0.0, exp: 0...\n",
+        "toks": 218,
+        "s": 12.39
+      },
+      {
+        "task_id": 598,
+        "passed": true,
+        "err": "",
+        "toks": 219,
+        "s": 13.35
+      },
+      {
+        "task_id": 602,
+        "passed": true,
+        "err": "",
+        "toks": 213,
+        "s": 13.66
+      },
+      {
+        "task_id": 614,
+        "passed": true,
+        "err": "",
+        "toks": 173,
+        "s": 10.71
+      },
+      {
+        "task_id": 632,
+        "passed": true,
+        "err": "",
+        "toks": 105,
+        "s": 7.49
+      },
+      {
+        "task_id": 633,
+        "passed": false,
+        "err": "2zfs_zssh0000gn/T/tmpjbgl4yrj.py\", line 36, in <module>\n    assertion(pair_xor_Sum(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmpjbgl4yrj.py\", line 30, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: 235, exp: 202\n",
+        "toks": 780,
+        "s": 46.41
+      },
+      {
+        "task_id": 635,
+        "passed": true,
+        "err": "",
+        "toks": 830,
+        "s": 50.7
+      },
+      {
+        "task_id": 639,
+        "passed": false,
+        "err": "75y422zfs_zssh0000gn/T/tmp8xn9fgli.py\", line 32, in <module>\n    assertion(sample_nam(*inp), exp, 0)\n  File \"/var/folders/lb/n33yqrt90_75y422zfs_zssh0000gn/T/tmp8xn9fgli.py\", line 26, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: 17, exp: 0\n",
+        "toks": 322,
+        "s": 18.79
+      },
+      {
+        "task_id": 722,
+        "passed": true,
+        "err": "",
+        "toks": 553,
+        "s": 32.06
+      },
+      {
+        "task_id": 723,
+        "passed": true,
+        "err": "",
+        "toks": 103,
+        "s": 6.4
+      },
+      {
+        "task_id": 730,
+        "passed": true,
+        "err": "",
+        "toks": 299,
+        "s": 17.88
+      },
+      {
+        "task_id": 737,
+        "passed": true,
+        "err": "",
+        "toks": 137,
+        "s": 9.2
+      },
+      {
+        "task_id": 739,
+        "passed": false,
+        "err": "TIMEOUT",
+        "toks": 590,
+        "s": 43.26
+      },
+      {
+        "task_id": 753,
+        "passed": true,
+        "err": "",
+        "toks": 231,
+        "s": 14.5
+      },
+      {
+        "task_id": 754,
+        "passed": true,
+        "err": "",
+        "toks": 400,
+        "s": 23.54
+      },
+      {
+        "task_id": 757,
+        "passed": true,
+        "err": "",
+        "toks": 562,
+        "s": 32.12
+      },
+      {
+        "task_id": 764,
+        "passed": true,
+        "err": "",
+        "toks": 163,
+        "s": 9.16
+      },
+      {
+        "task_id": 767,
+        "passed": true,
+        "err": "",
+        "toks": 751,
+        "s": 44.69
+      },
+      {
+        "task_id": 772,
+        "passed": true,
+        "err": "",
+        "toks": 242,
+        "s": 14.88
+      },
+      {
+        "task_id": 785,
+        "passed": true,
+        "err": "",
+        "toks": 259,
+        "s": 16.03
+      },
+      {
+        "task_id": 786,
+        "passed": true,
+        "err": "",
+        "toks": 242,
+        "s": 14.34
+      },
+      {
+        "task_id": 787,
+        "passed": true,
+        "err": "",
+        "toks": 316,
+        "s": 18.78
+      },
+      {
+        "task_id": 801,
+        "passed": true,
+        "err": "",
+        "toks": 268,
+        "s": 15.78
+      }
+    ],
+    "agent_bench": []
+  }
+}

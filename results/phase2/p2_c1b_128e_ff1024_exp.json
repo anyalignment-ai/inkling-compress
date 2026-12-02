@@ -1,0 +1,92 @@
+{
+  "run_name": "p2_c1b_128e_ff1024_exp",
+  "params_b": 23.35,
+  "config": {
+    "num_hidden_layers": 24,
+    "n_routed_experts": 128,
+    "moe_intermediate_size": 1024,
+    "n_layers_per_attn_res_block": 6,
+    "loop_start": 6,
+    "loop_end": 18
+  },
+  "train_args": {
+    "cache_file": "teacher_onpolicy_full2400_k72.pt",
+    "steps": 100,
+    "grad_accum": 24,
+    "lr": 4e-06,
+    "dense_lr_mult": 0.0,
+    "wd": 0.0,
+    "proto_weight": 2.0,
+    "anneal_layers": [],
+    "anneal_frac": 0.5,
+    "total_asst_toks": 698107,
+    "unique_seqs_seen": 2400
+  },
+  "dense_changed_fracs": {},
+  "history": [
+    {
+      "tag": "step0",
+      "asst_kl": 0.03756,
+      "proto_kl": 0.00858,
+      "asst_ppl": 1.3274,
+      "top1": 0.943,
+      "s_ent": 0.3984,
+      "t_ent": 0.3691
+    },
+    {
+      "tag": "step25",
+      "asst_kl": 0.03135,
+      "proto_kl": 0.00762,
+      "asst_ppl": 1.3229,
+      "top1": 0.9492,
+      "s_ent": 0.4054,
+      "t_ent": 0.3691
+    },
+    {
+      "tag": "step50",
+      "asst_kl": 0.02773,
+      "proto_kl": 0.00509,
+      "asst_ppl": 1.3142,
+      "top1": 0.9542,
+      "s_ent": 0.399,
+      "t_ent": 0.3691
+    },
+    {
+      "tag": "step75",
+      "asst_kl": 0.02532,
+      "proto_kl": 0.00477,
+      "asst_ppl": 1.3117,
+      "top1": 0.9548,
+      "s_ent": 0.3985,
+      "t_ent": 0.3691
+    },
+    {
+      "tag": "final_phys",
+      "asst_kl": 0.02514,
+      "proto_kl": 0.00418,
+      "asst_ppl": 1.3118,
+      "top1": 0.9555,
+      "s_ent": 0.3965,
+      "t_ent": 0.3691
+    }
+  ],
+  "sanity_gen_low_effort": "<|message_model|><|content_thinking|>The user wants a 1-line Python function `rev(s)` to reverse a string. This is a simple coding request. Need answer concise. Provide code only maybe with brief line. Ensure 1-line function. Python: def rev(s): return s[::-1]. That's one line. Need final only.<|end_message|><|message_model|><|content_text|>`def rev(s): return s[::-1]`<|end_message|><|content_model_end_sampling|>",
+  "hf_dir": "/vol/runs/p2_c1b_128e_ff1024_exp/hf",
+  "hf_best_dir": "/vol/runs/p2_c1b_128e_ff1024_exp/hf_best",
+  "receipt": {
+    "timestamp": "2026-12-01T16:03:20Z",
+    "job_name": "phase2_p2_c1b_128e_ff1024_exp",
+    "gpu": "B300",
+    "cpu": 8,
+    "memory_gib": 96,
+    "seconds": 1809.84,
+    "estimated_usd": 4.1444,
+    "notes": "gpu=NVIDIA B300 SXM6 AC params=23.35B steps=100 asst_toks=698107",
+    "metrics": {
+      "init_kl": 0.03756,
+      "final_kl": 0.02514,
+      "final_top1": 0.9555
+    },
+    "cumulative_usd": 20.7495
+  }
+}
