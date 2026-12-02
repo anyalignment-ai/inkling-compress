@@ -29,10 +29,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent_bench
 
-ROOT = Path("/Users/jake/src/open_src/inkling-compress")
+ROOT = Path(os.environ.get("INKLING_EVAL_ROOT", str(Path(__file__).resolve().parent.parent)))
 BENCH_DIR = ROOT / "eval" / "benchmarks"
-RESULTS_DIR = ROOT / "results" / "evals"
+RESULTS_DIR = Path(os.environ.get("INKLING_RESULTS_DIR", str(ROOT / "results" / "evals")))
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+LLAMA_SERVER_BIN = os.environ.get("LLAMA_SERVER_BIN", "llama-server")
+LLAMA_BENCH_BIN = os.environ.get("LLAMA_BENCH_BIN", "llama-bench")
 
 
 def find_free_port() -> int:
@@ -130,7 +132,7 @@ def chat_completion(
     }
     if tools is not None:
         payload["tools"] = tools
-    res = http_post_json(f"{base_url}/v1/chat/completions", payload, timeout=240)
+    res = http_post_json(f"{base_url}/v1/chat/completions", payload, timeout=480)
     choice = res["choices"][0]["message"]
     return {
         "content": choice.get("content") or "",
@@ -371,7 +373,7 @@ def eval_agent_bench(
 def run_llama_bench(model_path: str) -> dict:
     try:
         r = subprocess.run(
-            ["llama-bench", "-m", model_path, "-p", "512", "-n", "64", "-r", "1", "-ngl", "99", "-o", "json"],
+            [LLAMA_BENCH_BIN, "-m", model_path, "-p", "512", "-n", "64", "-r", "1", "-ngl", "99", "-o", "json"],
             capture_output=True,
             text=True,
             timeout=120,
@@ -402,11 +404,13 @@ def main() -> None:
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--skip-agent", action="store_true")
     ap.add_argument("--skip-bench", action="store_true")
+    ap.add_argument("--override-kv", action="append", default=[], help="Forwarded --override-kv K=TYPE:VAL to llama-server")
+    ap.add_argument("--chat-template-file", default="", help="Optional --chat-template-file PATH for llama-server")
     args = ap.parse_args()
 
     model_path = str(Path(args.model).resolve())
     file_gib = round(os.path.getsize(model_path) / (1 << 30), 3)
-    print(f"=== Evaluating {args.name} ({file_gib} GiB) effort={args.effort} ===", flush=True)
+    print(f"=== Evaluating {args.name} ({file_gib} GiB) effort={args.effort} override_kv={args.override_kv} ===", flush=True)
 
     bench = {} if args.skip_bench else run_llama_bench(model_path)
     print(f"[bench] {bench}", flush=True)
@@ -414,7 +418,7 @@ def main() -> None:
     port = find_free_port()
     base_url = f"http://127.0.0.1:{port}"
     srv_cmd = [
-        "llama-server",
+        LLAMA_SERVER_BIN,
         "-m", model_path,
         "--host", "127.0.0.1",
         "--port", str(port),
@@ -425,6 +429,10 @@ def main() -> None:
         "--reasoning-effort", args.effort,
         "--no-webui",
     ]
+    for kv in args.override_kv:
+        srv_cmd.extend(["--override-kv", kv])
+    if args.chat_template_file:
+        srv_cmd.extend(["--chat-template-file", str(Path(args.chat_template_file).resolve())])
     log_path = RESULTS_DIR / f"{args.name}.server.log"
     with log_path.open("w") as logf:
         proc = subprocess.Popen(srv_cmd, stdout=logf, stderr=subprocess.STDOUT)
@@ -449,7 +457,7 @@ def main() -> None:
         agent = (
             {"skipped": True}
             if args.skip_agent
-            else eval_agent_bench(base_url, effort=args.effort, workers=min(3, args.parallel))
+            else eval_agent_bench(base_url, effort=args.effort, workers=min(12, args.parallel))
         )
         if not args.skip_agent:
             print(

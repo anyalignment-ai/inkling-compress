@@ -1,0 +1,452 @@
+{
+  "model_id": "thinkingmachines/TML-d24-varloop-research@422ff4f",
+  "intact_by_p": {
+    "3": {
+      "ppl": 1.9374,
+      "ce": 0.66133,
+      "toks": 5708,
+      "kl_vs_T3": 0.0,
+      "top1_vs_T3": 1.0
+    },
+    "1": {
+      "ppl": 1.8617,
+      "ce": 0.6215,
+      "toks": 5708,
+      "kl_vs_T3": 0.07154,
+      "top1_vs_T3": 0.9492
+    },
+    "2": {
+      "ppl": 1.9329,
+      "ce": 0.65901,
+      "toks": 5708,
+      "kl_vs_T3": 0.03465,
+      "top1_vs_T3": 0.9644
+    },
+    "4": {
+      "ppl": 1.921,
+      "ce": 0.65283,
+      "toks": 5708,
+      "kl_vs_T3": 0.01235,
+      "top1_vs_T3": 0.9779
+    },
+    "5": {
+      "ppl": 1.9208,
+      "ce": 0.65272,
+      "toks": 5708,
+      "kl_vs_T3": 0.01915,
+      "top1_vs_T3": 0.9723
+    }
+  },
+  "ff1024_by_p": {
+    "1": {
+      "vs_Tp": {
+        "ppl": 1.9096,
+        "kl": 0.03423,
+        "top1": 0.962,
+        "toks": 5708
+      },
+      "vs_T3": {
+        "ppl": 1.9096,
+        "kl": 0.0934,
+        "top1": 0.9383,
+        "toks": 5708
+      }
+    },
+    "2": {
+      "vs_Tp": {
+        "ppl": 1.9696,
+        "kl": 0.03745,
+        "top1": 0.9616,
+        "toks": 5708
+      },
+      "vs_T3": {
+        "ppl": 1.9696,
+        "kl": 0.05893,
+        "top1": 0.9508,
+        "toks": 5708
+      }
+    },
+    "3": {
+      "vs_Tp": {
+        "ppl": 1.9621,
+        "kl": 0.02791,
+        "top1": 0.9692,
+        "toks": 5708
+      },
+      "vs_T3": {
+        "ppl": 1.9621,
+        "kl": 0.02791,
+        "top1": 0.9692,
+        "toks": 5708
+      }
+    },
+    "4": {
+      "vs_Tp": {
+        "ppl": 1.9481,
+        "kl": 0.03361,
+        "top1": 0.9611,
+        "toks": 5708
+      },
+      "vs_T3": {
+        "ppl": 1.9481,
+        "kl": 0.03252,
+        "top1": 0.9627,
+        "toks": 5708
+      }
+    },
+    "5": {
+      "vs_Tp": {
+        "ppl": 1.9347,
+        "kl": 0.03155,
+        "top1": 0.9637,
+        "toks": 5708
+      },
+      "vs_T3": {
+        "ppl": 1.9347,
+        "kl": 0.03241,
+        "top1": 0.9623,
+        "toks": 5708
+      }
+    }
+  },
+  "layer_sensitivity": [
+    {
+      "layer": 0,
+      "block": 0,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": true,
+      "bypass_kl_p3": 0.22819,
+      "bypass_kl_p4": 0.20372,
+      "bypass_top1_p3": 0.8886,
+      "bypass_top1_p4": 0.8959
+    },
+    {
+      "layer": 1,
+      "block": 0,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.18149,
+      "bypass_kl_p4": 0.14865,
+      "bypass_top1_p3": 0.9053,
+      "bypass_top1_p4": 0.9105
+    },
+    {
+      "layer": 2,
+      "block": 0,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.08949,
+      "bypass_kl_p4": 0.08822,
+      "bypass_top1_p3": 0.9361,
+      "bypass_top1_p4": 0.9379
+    },
+    {
+      "layer": 3,
+      "block": 0,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.07243,
+      "bypass_kl_p4": 0.07476,
+      "bypass_top1_p3": 0.9388,
+      "bypass_top1_p4": 0.9397
+    },
+    {
+      "layer": 4,
+      "block": 0,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.06543,
+      "bypass_kl_p4": 0.05409,
+      "bypass_top1_p3": 0.9458,
+      "bypass_top1_p4": 0.9485
+    },
+    {
+      "layer": 5,
+      "block": 0,
+      "attn_type": "hybrid",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.08728,
+      "bypass_kl_p4": 0.08282,
+      "bypass_top1_p3": 0.9388,
+      "bypass_top1_p4": 0.9391
+    },
+    {
+      "layer": 6,
+      "block": 1,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": true,
+      "bypass_kl_p3": 0.10414,
+      "bypass_kl_p4": 0.0891,
+      "bypass_top1_p3": 0.9284,
+      "bypass_top1_p4": 0.9318
+    },
+    {
+      "layer": 7,
+      "block": 1,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.14001,
+      "bypass_kl_p4": 0.16966,
+      "bypass_top1_p3": 0.9181,
+      "bypass_top1_p4": 0.9047
+    },
+    {
+      "layer": 8,
+      "block": 1,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.06986,
+      "bypass_kl_p4": 0.06339,
+      "bypass_top1_p3": 0.9388,
+      "bypass_top1_p4": 0.9424
+    },
+    {
+      "layer": 9,
+      "block": 1,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.05127,
+      "bypass_kl_p4": 0.05321,
+      "bypass_top1_p3": 0.9461,
+      "bypass_top1_p4": 0.947
+    },
+    {
+      "layer": 10,
+      "block": 1,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.148,
+      "bypass_kl_p4": 0.14038,
+      "bypass_top1_p3": 0.915,
+      "bypass_top1_p4": 0.9239
+    },
+    {
+      "layer": 11,
+      "block": 1,
+      "attn_type": "hybrid",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.14032,
+      "bypass_kl_p4": 0.15945,
+      "bypass_top1_p3": 0.9132,
+      "bypass_top1_p4": 0.9038
+    },
+    {
+      "layer": 12,
+      "block": 2,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": true,
+      "bypass_kl_p3": 0.12829,
+      "bypass_kl_p4": 0.11807,
+      "bypass_top1_p3": 0.9141,
+      "bypass_top1_p4": 0.9138
+    },
+    {
+      "layer": 13,
+      "block": 2,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.07118,
+      "bypass_kl_p4": 0.09175,
+      "bypass_top1_p3": 0.9357,
+      "bypass_top1_p4": 0.9339
+    },
+    {
+      "layer": 14,
+      "block": 2,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.07835,
+      "bypass_kl_p4": 0.07054,
+      "bypass_top1_p3": 0.9345,
+      "bypass_top1_p4": 0.9351
+    },
+    {
+      "layer": 15,
+      "block": 2,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.11112,
+      "bypass_kl_p4": 0.12924,
+      "bypass_top1_p3": 0.9196,
+      "bypass_top1_p4": 0.9144
+    },
+    {
+      "layer": 16,
+      "block": 2,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.26442,
+      "bypass_kl_p4": 0.29043,
+      "bypass_top1_p3": 0.8712,
+      "bypass_top1_p4": 0.8663
+    },
+    {
+      "layer": 17,
+      "block": 2,
+      "attn_type": "hybrid",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.41026,
+      "bypass_kl_p4": 0.42046,
+      "bypass_top1_p3": 0.8377,
+      "bypass_top1_p4": 0.8319
+    },
+    {
+      "layer": 18,
+      "block": 3,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": true,
+      "bypass_kl_p3": 0.21428,
+      "bypass_kl_p4": 0.22734,
+      "bypass_top1_p3": 0.9102,
+      "bypass_top1_p4": 0.9071
+    },
+    {
+      "layer": 19,
+      "block": 3,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.06834,
+      "bypass_kl_p4": 0.06885,
+      "bypass_top1_p3": 0.9464,
+      "bypass_top1_p4": 0.9482
+    },
+    {
+      "layer": 20,
+      "block": 3,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.14949,
+      "bypass_kl_p4": 0.14763,
+      "bypass_top1_p3": 0.908,
+      "bypass_top1_p4": 0.915
+    },
+    {
+      "layer": 21,
+      "block": 3,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.20533,
+      "bypass_kl_p4": 0.20326,
+      "bypass_top1_p3": 0.8916,
+      "bypass_top1_p4": 0.8919
+    },
+    {
+      "layer": 22,
+      "block": 3,
+      "attn_type": "hybrid_sliding",
+      "is_boundary": false,
+      "bypass_kl_p3": 0.33718,
+      "bypass_kl_p4": 0.33813,
+      "bypass_top1_p3": 0.863,
+      "bypass_top1_p4": 0.8581
+    },
+    {
+      "layer": 23,
+      "block": 3,
+      "attn_type": "hybrid",
+      "is_boundary": false,
+      "bypass_kl_p3": 1.54047,
+      "bypass_kl_p4": 1.58446,
+      "bypass_top1_p3": 0.7433,
+      "bypass_top1_p4": 0.7451
+    }
+  ],
+  "best_20L_mask": [
+    4,
+    9,
+    14,
+    19
+  ],
+  "selected_20L_mask": [
+    4,
+    9,
+    14,
+    19
+  ],
+  "zs_20l_masks": {
+    "[4, 9, 14, 19]": {
+      "3": {
+        "ppl": 1.9445,
+        "kl": 0.15321,
+        "top1": 0.9248,
+        "toks": 5708
+      },
+      "4": {
+        "ppl": 1.9384,
+        "kl": 0.15211,
+        "top1": 0.9257,
+        "toks": 5708
+      },
+      "5": {
+        "ppl": 1.9341,
+        "kl": 0.15238,
+        "top1": 0.9262,
+        "toks": 5708
+      }
+    },
+    "[3, 8, 13, 19]": {
+      "3": {
+        "ppl": 2.1493,
+        "kl": 0.21702,
+        "top1": 0.9175,
+        "toks": 5708
+      },
+      "4": {
+        "ppl": 2.133,
+        "kl": 0.21323,
+        "top1": 0.9168,
+        "toks": 5708
+      },
+      "5": {
+        "ppl": 2.1306,
+        "kl": 0.21271,
+        "top1": 0.9178,
+        "toks": 5708
+      }
+    }
+  },
+  "zs_20l_phys": {
+    "3": {
+      "ppl": 1.9445,
+      "kl": 0.15321,
+      "top1": 0.9248,
+      "toks": 5708
+    },
+    "4": {
+      "ppl": 1.9384,
+      "kl": 0.15211,
+      "top1": 0.9257,
+      "toks": 5708
+    },
+    "5": {
+      "ppl": 1.9341,
+      "kl": 0.15238,
+      "top1": 0.9262,
+      "toks": 5708
+    }
+  },
+  "zs_96e_by_p": {
+    "3": {
+      "ppl": 2.0071,
+      "kl": 0.07391,
+      "top1": 0.9466,
+      "toks": 5708
+    },
+    "4": {
+      "ppl": 1.989,
+      "kl": 0.07729,
+      "top1": 0.9464,
+      "toks": 5708
+    },
+    "5": {
+      "ppl": 1.979,
+      "kl": 0.0766,
+      "top1": 0.9478,
+      "toks": 5708
+    }
+  },
+  "gen_samples": {
+    "intact_p3": "<|message_model|><|content_thinking|>The user wants a 1-line Python function `rev(s)` to reverse a string. This is simple. Need answer likely just code. Ensure 1-line function. Could be `def rev(s): return s[::-1]`. That's one line. Provide only that maybe.<|end_message|><|message_model|><|content_text|>def rev(s): return s[::-1]<|end_message|><|content_model_end_sampling|>",
+    "intact_p4": "<|message_model|><|content_thinking|>The user wants a 1-line Python function `rev(s)` to reverse a string. This is simple. Need answer likely just code. Ensure 1-line function. Could include docstring? They asked 1-line function. Provide only code line maybe. Need no extra detail. Final should be concise.<|end_message|><|message_model|><|content_text|>def rev(s): return s[::-1]<|end_message|><|content_model_end_sampling|>"
+  }
+}

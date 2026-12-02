@@ -1,0 +1,130 @@
+[
+  {
+    "name": "p3_zs_128e_ff1024_imatrix_q2k",
+    "model": "/vol/exports/zs_128e_ff1024/zs_128e_ff1024-imatrix_q2k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16
+  },
+  {
+    "name": "p3_p2_c1b_128e_ff1024_imatrix_q2k",
+    "model": "/vol/exports/p2_c1b_128e_ff1024_exp/p2_c1b_128e_ff1024_exp-imatrix_q2k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16
+  },
+  {
+    "name": "p3_varloop_24L_ff1024_q3k_p2",
+    "model": "/vol/exports/varloop_24L_ff1024/varloop_24L_ff1024-imatrix_q3k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:2"],
+    "use_varloop_template": true
+  },
+  {
+    "name": "p3_varloop_24L_ff1024_q3k_p3",
+    "model": "/vol/exports/varloop_24L_ff1024/varloop_24L_ff1024-imatrix_q3k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:3"],
+    "use_varloop_template": true
+  },
+  {
+    "name": "p3_varloop_24L_ff1024_q3k_p4",
+    "model": "/vol/exports/varloop_24L_ff1024/varloop_24L_ff1024-imatrix_q3k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:4"],
+    "use_varloop_template": true
+  },
+  {
+    "name": "p3_varloop_24L_ff1024_q3k_p5",
+    "model": "/vol/exports/varloop_24L_ff1024/varloop_24L_ff1024-imatrix_q3k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:5"],
+    "use_varloop_template": true
+  },
+  {
+    "name": "p3_varloop_20L_ff1024_q3k_p3",
+    "model": "/vol/exports/varloop_20L_ff1024/varloop_20L_ff1024-imatrix_q3k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:3"],
+    "use_varloop_template": true
+  },
+  {
+    "name": "p3_varloop_20L_ff1024_q3k_p4",
+    "model": "/vol/exports/varloop_20L_ff1024/varloop_20L_ff1024-imatrix_q3k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:4"],
+    "use_varloop_template": true
+  },
+  {
+    "name": "p3_varloop_20L_ff1024_q3k_p5",
+    "model": "/vol/exports/varloop_20L_ff1024/varloop_20L_ff1024-imatrix_q3k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:5"],
+    "use_varloop_template": true
+  },
+  {
+    "name": "p3_varloop_24L_96e_ff1024_q3k_p3",
+    "model": "/vol/exports/varloop_24L_96e_ff1024/varloop_24L_96e_ff1024-imatrix_q3k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:3"],
+    "use_varloop_template": true
+  },
+  {
+    "name": "p3_varloop_24L_96e_ff1024_q3k_p4",
+    "model": "/vol/exports/varloop_24L_96e_ff1024/varloop_24L_96e_ff1024-imatrix_q3k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:4"],
+    "use_varloop_template": true
+  },
+  {
+    "name": "p3_varloop_20L_ff1024_q4k_p4",
+    "model": "/vol/exports/varloop_20L_ff1024/varloop_20L_ff1024-imatrix_q4k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16,
+    "override_kv": ["inkling2_loop.loop.count=int:4"],
+    "use_varloop_template": true
+  }
+]

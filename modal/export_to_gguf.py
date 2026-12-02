@@ -192,12 +192,13 @@ def export_hf_to_gguf(
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     ff = cfg.get("moe_intermediate_size") or cfg.get("intermediate_size") or cfg.get("text_config", {}).get("intermediate_size", 1152)
     if "loop_layer_index_start" in cfg:
+        prev_lc = cfg.get("loop_config") or {}
         cfg["loop_config"] = {
             "core_start": cfg["loop_layer_index_start"],
             "core_end": cfg["loop_layer_index_end"],
-            "num_passes": cfg.get("loop_num_passes", 3),
-            "gate_rank": cfg.get("loop_gate_rank", 64),
-            "is_varloop": False,
+            "num_passes": cfg.get("loop_num_passes", prev_lc.get("num_passes", 3)),
+            "gate_rank": cfg.get("loop_gate_rank", prev_lc.get("gate_rank", 64)),
+            "is_varloop": bool(prev_lc.get("is_varloop", cfg.get("is_varloop", False))),
         }
         cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
     print(f"[export] converting {hf_dir} (ff={ff}) -> {bf16_path}", flush=True)
@@ -218,26 +219,29 @@ def export_hf_to_gguf(
     )
     print(f"[export] BF16 GGUF created: {bf16_path.stat().st_size / (1<<30):.2f} GiB", flush=True)
 
-    # Compute llama-imatrix once if any requested spec uses imatrix
+    # Compute llama-imatrix once if any requested spec uses imatrix (reuse cached imatrix if already present!)
     imatrix_file: Path | None = None
     if any(s.startswith("imatrix_") for s in quant_specs):
-        calib_txt = Path(imatrix_calib_path) if imatrix_calib_path else render_imatrix_calib_text(hf_dir, Path("/tmp/imatrix_calib.txt"), max_rows=128)
         imatrix_file = out_dir / f"{out_prefix}-imatrix.gguf"
-        t_im = time.time()
-        im_cmd = [
-            str(imatrix_bin),
-            "-m", str(bf16_path),
-            "-f", str(calib_txt),
-            "-o", str(imatrix_file),
-            "-c", "512",
-            "--chunks", str(imatrix_chunks),
-            "--parse-special",
-            "-t", "16",
-            "-ngl", "0",
-        ]
-        print(f"[imatrix] running: {' '.join(im_cmd)}", flush=True)
-        subprocess.run(im_cmd, check=True)
-        print(f"[imatrix] done in {time.time() - t_im:.1f}s -> {imatrix_file} ({imatrix_file.stat().st_size/1e6:.1f} MB)", flush=True)
+        if imatrix_file.exists() and imatrix_file.stat().st_size > 1_000_000:
+            print(f"[imatrix] reusing cached {imatrix_file} ({imatrix_file.stat().st_size/1e6:.1f} MB)", flush=True)
+        else:
+            calib_txt = Path(imatrix_calib_path) if imatrix_calib_path else render_imatrix_calib_text(hf_dir, Path("/tmp/imatrix_calib.txt"), max_rows=128)
+            t_im = time.time()
+            im_cmd = [
+                str(imatrix_bin),
+                "-m", str(bf16_path),
+                "-f", str(calib_txt),
+                "-o", str(imatrix_file),
+                "-c", "512",
+                "--chunks", str(imatrix_chunks),
+                "--parse-special",
+                "-t", "16",
+                "-ngl", "0",
+            ]
+            print(f"[imatrix] running: {' '.join(im_cmd)}", flush=True)
+            subprocess.run(im_cmd, check=True)
+            print(f"[imatrix] done in {time.time() - t_im:.1f}s -> {imatrix_file} ({imatrix_file.stat().st_size/1e6:.1f} MB)", flush=True)
 
     exported = {}
     for spec in quant_specs:
@@ -285,6 +289,19 @@ def export_hf_to_gguf(
                 "Q4_K_M",
                 "16",
             ]
+        elif base_spec == "erisinky_q2k":
+            # Uniform Q2_K on 256-aligned 3D experts (~7.74 GiB total), keeping dense attention Q4_K & attn_v/output Q6_K!
+            cmd += [
+                "--token-embedding-type", "q4_K",
+                "--output-tensor-type", "q6_K",
+                "--tensor-type", "attn_v\\.weight=q6_K",
+                "--tensor-type", "ffn_gate_up_exps\\.weight=q2_K",
+                "--tensor-type", f"ffn_down_exps\\.weight={'q2_K' if ff % 256 == 0 else 'q4_0'}",
+                str(bf16_path),
+                str(q_out),
+                "Q4_K_M",
+                "16",
+            ]
         else:
             cmd += [str(bf16_path), str(q_out), base_spec, "16"]
         print(f"[export] running: {' '.join(cmd)}", flush=True)
@@ -292,9 +309,9 @@ def export_hf_to_gguf(
         sz = round(q_out.stat().st_size / (1 << 30), 3)
         type_audit = audit_gguf_types(q_out)
         print(f"[export] -> {q_out.name}: {sz:.3f} GiB | types={type_audit}", flush=True)
-        if base_spec in ("erisinky_q4k", "erisinky_q3k"):
+        if base_spec in ("erisinky_q4k", "erisinky_q3k", "erisinky_q2k"):
             assert list(type_audit.get("attn_v.weight", {}).keys()) == ["Q6_K"], f"attn_v mismatch: {type_audit}"
-            exp_t = "Q3_K" if base_spec == "erisinky_q3k" else "Q4_K"
+            exp_t = "Q2_K" if base_spec == "erisinky_q2k" else ("Q3_K" if base_spec == "erisinky_q3k" else "Q4_K")
             assert list(type_audit.get("ffn_gate_up_exps", {}).keys()) == [exp_t], f"gu mismatch: {type_audit}"
             if ff % 256 == 0:
                 assert list(type_audit.get("ffn_down_exps", {}).keys()) == [exp_t], f"dn mismatch: {type_audit}"

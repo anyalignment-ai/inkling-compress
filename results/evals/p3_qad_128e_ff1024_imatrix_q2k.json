@@ -1,0 +1,965 @@
+{
+  "name": "p3_qad_128e_ff1024_imatrix_q2k",
+  "model_path": "/__modal/volumes/vo-BvWaKX25l2Haj6bgWascCd/exports/qad_128e_ff1024_q2k/qad_128e_ff1024_q2k-imatrix_q2k.gguf",
+  "file_gib": 7.742,
+  "effort": "low",
+  "rss_idle_gib": 2.299,
+  "rss_peak_gib": 22.098,
+  "llama_bench": {},
+  "humaneval_plus": {
+    "n": 64,
+    "passed": 54,
+    "pass_at_1": 0.8438,
+    "avg_toks": 565.9,
+    "elapsed_s": 208.0
+  },
+  "mbpp_plus": {
+    "n": 48,
+    "passed": 34,
+    "pass_at_1": 0.7083,
+    "avg_toks": 477.5,
+    "elapsed_s": 102.5
+  },
+  "xlam_tools": {
+    "n": 60,
+    "exact_acc": 0.8,
+    "name_acc": 0.95,
+    "json_valid": 1.0,
+    "elapsed_s": 55.1
+  },
+  "agent_bench": {
+    "n": 12,
+    "passed": 12,
+    "pass_rate": 1.0,
+    "avg_turns": 6.0,
+    "tool_errors": 4,
+    "elapsed_s": 368.2
+  },
+  "composite_avg": 0.838,
+  "details": {
+    "humaneval_plus": [
+      {
+        "task_id": "HumanEval/1",
+        "passed": true,
+        "err": "",
+        "toks": 613,
+        "s": 31.91
+      },
+      {
+        "task_id": "HumanEval/5",
+        "passed": true,
+        "err": "",
+        "toks": 314,
+        "s": 16.86
+      },
+      {
+        "task_id": "HumanEval/6",
+        "passed": true,
+        "err": "",
+        "toks": 529,
+        "s": 27.51
+      },
+      {
+        "task_id": "HumanEval/7",
+        "passed": true,
+        "err": "",
+        "toks": 334,
+        "s": 18.18
+      },
+      {
+        "task_id": "HumanEval/8",
+        "passed": true,
+        "err": "",
+        "toks": 343,
+        "s": 18.85
+      },
+      {
+        "task_id": "HumanEval/10",
+        "passed": true,
+        "err": "",
+        "toks": 1241,
+        "s": 66.77
+      },
+      {
+        "task_id": "HumanEval/12",
+        "passed": true,
+        "err": "",
+        "toks": 396,
+        "s": 21.29
+      },
+      {
+        "task_id": "HumanEval/15",
+        "passed": true,
+        "err": "",
+        "toks": 216,
+        "s": 16.42
+      },
+      {
+        "task_id": "HumanEval/22",
+        "passed": true,
+        "err": "",
+        "toks": 706,
+        "s": 37.29
+      },
+      {
+        "task_id": "HumanEval/23",
+        "passed": true,
+        "err": "",
+        "toks": 111,
+        "s": 5.96
+      },
+      {
+        "task_id": "HumanEval/24",
+        "passed": true,
+        "err": "",
+        "toks": 672,
+        "s": 35.94
+      },
+      {
+        "task_id": "HumanEval/26",
+        "passed": true,
+        "err": "",
+        "toks": 326,
+        "s": 17.62
+      },
+      {
+        "task_id": "HumanEval/28",
+        "passed": true,
+        "err": "",
+        "toks": 177,
+        "s": 9.31
+      },
+      {
+        "task_id": "HumanEval/29",
+        "passed": true,
+        "err": "",
+        "toks": 174,
+        "s": 8.95
+      },
+      {
+        "task_id": "HumanEval/33",
+        "passed": true,
+        "err": "",
+        "toks": 573,
+        "s": 29.8
+      },
+      {
+        "task_id": "HumanEval/35",
+        "passed": true,
+        "err": "",
+        "toks": 167,
+        "s": 8.44
+      },
+      {
+        "task_id": "HumanEval/37",
+        "passed": true,
+        "err": "",
+        "toks": 468,
+        "s": 24.42
+      },
+      {
+        "task_id": "HumanEval/39",
+        "passed": true,
+        "err": "",
+        "toks": 612,
+        "s": 39.51
+      },
+      {
+        "task_id": "HumanEval/40",
+        "passed": true,
+        "err": "",
+        "toks": 553,
+        "s": 29.89
+      },
+      {
+        "task_id": "HumanEval/44",
+        "passed": true,
+        "err": "",
+        "toks": 449,
+        "s": 23.54
+      },
+      {
+        "task_id": "HumanEval/45",
+        "passed": true,
+        "err": "",
+        "toks": 179,
+        "s": 8.96
+      },
+      {
+        "task_id": "HumanEval/46",
+        "passed": true,
+        "err": "",
+        "toks": 816,
+        "s": 44.39
+      },
+      {
+        "task_id": "HumanEval/48",
+        "passed": false,
+        "err": "  File \"/tmp/tmpg2y8b40l.py\", line 28\n    return text == text[::-]\n                           ^\nSyntaxError: invalid syntax\n",
+        "toks": 190,
+        "s": 9.17
+      },
+      {
+        "task_id": "HumanEval/50",
+        "passed": true,
+        "err": "",
+        "toks": 319,
+        "s": 16.13
+      },
+      {
+        "task_id": "HumanEval/55",
+        "passed": true,
+        "err": "",
+        "toks": 376,
+        "s": 19.37
+      },
+      {
+        "task_id": "HumanEval/56",
+        "passed": true,
+        "err": "",
+        "toks": 350,
+        "s": 18.63
+      },
+      {
+        "task_id": "HumanEval/57",
+        "passed": true,
+        "err": "",
+        "toks": 326,
+        "s": 18.71
+      },
+      {
+        "task_id": "HumanEval/58",
+        "passed": true,
+        "err": "",
+        "toks": 356,
+        "s": 21.61
+      },
+      {
+        "task_id": "HumanEval/59",
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmp8rze7pfm.py\", line 46, in <module>\n    check(largest_prime_factor)\n  File \"/tmp/tmp8rze7pfm.py\", line 43, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/tmp/tmp8rze7pfm.py\", line 36, in assertion\n    assert exact_match\nAssertionError\n",
+        "toks": 2048,
+        "s": 142.8
+      },
+      {
+        "task_id": "HumanEval/62",
+        "passed": true,
+        "err": "",
+        "toks": 360,
+        "s": 21.82
+      },
+      {
+        "task_id": "HumanEval/68",
+        "passed": true,
+        "err": "",
+        "toks": 310,
+        "s": 19.15
+      },
+      {
+        "task_id": "HumanEval/70",
+        "passed": true,
+        "err": "",
+        "toks": 723,
+        "s": 39.75
+      },
+      {
+        "task_id": "HumanEval/71",
+        "passed": true,
+        "err": "",
+        "toks": 814,
+        "s": 43.8
+      },
+      {
+        "task_id": "HumanEval/73",
+        "passed": true,
+        "err": "",
+        "toks": 339,
+        "s": 20.06
+      },
+      {
+        "task_id": "HumanEval/77",
+        "passed": true,
+        "err": "",
+        "toks": 398,
+        "s": 22.9
+      },
+      {
+        "task_id": "HumanEval/79",
+        "passed": true,
+        "err": "",
+        "toks": 307,
+        "s": 18.06
+      },
+      {
+        "task_id": "HumanEval/80",
+        "passed": true,
+        "err": "",
+        "toks": 339,
+        "s": 19.54
+      },
+      {
+        "task_id": "HumanEval/84",
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmph13djbb4.py\", line 52, in <module>\n    check(solve)\n  File \"/tmp/tmph13djbb4.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/tmp/tmph13djbb4.py\", line 42, in assertion\n    assert exact_match\nAssertionError\n",
+        "toks": 2048,
+        "s": 145.74
+      },
+      {
+        "task_id": "HumanEval/86",
+        "passed": true,
+        "err": "",
+        "toks": 500,
+        "s": 27.59
+      },
+      {
+        "task_id": "HumanEval/87",
+        "passed": true,
+        "err": "",
+        "toks": 345,
+        "s": 18.77
+      },
+      {
+        "task_id": "HumanEval/90",
+        "passed": true,
+        "err": "",
+        "toks": 307,
+        "s": 16.13
+      },
+      {
+        "task_id": "HumanEval/93",
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmptbbo4tuy.py\", line 52, in <module>\n    check(encode)\n  File \"/tmp/tmptbbo4tuy.py\", line 49, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/tmp/tmptbbo4tuy.py\", line 42, in assertion\n    assert exact_match\nAssertionError\n",
+        "toks": 2048,
+        "s": 143.72
+      },
+      {
+        "task_id": "HumanEval/97",
+        "passed": true,
+        "err": "",
+        "toks": 268,
+        "s": 13.47
+      },
+      {
+        "task_id": "HumanEval/103",
+        "passed": true,
+        "err": "",
+        "toks": 524,
+        "s": 26.59
+      },
+      {
+        "task_id": "HumanEval/106",
+        "passed": true,
+        "err": "",
+        "toks": 452,
+        "s": 22.96
+      },
+      {
+        "task_id": "HumanEval/107",
+        "passed": true,
+        "err": "",
+        "toks": 676,
+        "s": 36.17
+      },
+      {
+        "task_id": "HumanEval/108",
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpdc_iacm0.py\", line 70, in <module>\n    check(count_nums)\n  File \"/tmp/tmpdc_iacm0.py\", line 67, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/tmp/tmpdc_iacm0.py\", line 60, in assertion\n    assert exact_match\nAssertionError\n",
+        "toks": 1688,
+        "s": 125.28
+      },
+      {
+        "task_id": "HumanEval/114",
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmptnejb9bl.py\", line 62, in <module>\n    check(minSubArraySum)\n  File \"/tmp/tmptnejb9bl.py\", line 59, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/tmp/tmptnejb9bl.py\", line 52, in assertion\n    assert exact_match\nAssertionError\n",
+        "toks": 398,
+        "s": 20.54
+      },
+      {
+        "task_id": "HumanEval/119",
+        "passed": true,
+        "err": "",
+        "toks": 388,
+        "s": 20.31
+      },
+      {
+        "task_id": "HumanEval/129",
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmp0t8e362i.py\", line 68, in <module>\n    check(minPath)\n  File \"/tmp/tmp0t8e362i.py\", line 65, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/tmp/tmp0t8e362i.py\", line 58, in assertion\n    assert exact_match\nAssertionError\n",
+        "toks": 2048,
+        "s": 140.56
+      },
+      {
+        "task_id": "HumanEval/135",
+        "passed": true,
+        "err": "",
+        "toks": 318,
+        "s": 16.83
+      },
+      {
+        "task_id": "HumanEval/138",
+        "passed": true,
+        "err": "",
+        "toks": 281,
+        "s": 14.11
+      },
+      {
+        "task_id": "HumanEval/139",
+        "passed": true,
+        "err": "",
+        "toks": 397,
+        "s": 26.69
+      },
+      {
+        "task_id": "HumanEval/143",
+        "passed": true,
+        "err": "",
+        "toks": 422,
+        "s": 22.41
+      },
+      {
+        "task_id": "HumanEval/148",
+        "passed": true,
+        "err": "",
+        "toks": 262,
+        "s": 13.68
+      },
+      {
+        "task_id": "HumanEval/149",
+        "passed": true,
+        "err": "",
+        "toks": 304,
+        "s": 20.05
+      },
+      {
+        "task_id": "HumanEval/151",
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpixy1ndgj.py\", line 60, in <module>\n    check(double_the_difference)\n  File \"/tmp/tmpixy1ndgj.py\", line 57, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/tmp/tmpixy1ndgj.py\", line 50, in assertion\n    assert exact_match\nAssertionError\n",
+        "toks": 572,
+        "s": 50.23
+      },
+      {
+        "task_id": "HumanEval/152",
+        "passed": true,
+        "err": "",
+        "toks": 161,
+        "s": 8.58
+      },
+      {
+        "task_id": "HumanEval/153",
+        "passed": true,
+        "err": "",
+        "toks": 551,
+        "s": 48.49
+      },
+      {
+        "task_id": "HumanEval/155",
+        "passed": true,
+        "err": "",
+        "toks": 402,
+        "s": 31.69
+      },
+      {
+        "task_id": "HumanEval/156",
+        "passed": true,
+        "err": "",
+        "toks": 485,
+        "s": 41.65
+      },
+      {
+        "task_id": "HumanEval/160",
+        "passed": false,
+        "err": " <module>\n    check(do_algebra)\n  File \"/tmp/tmpea5ako6d.py\", line 74, in check\n    assertion(candidate(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^\n  File \"/tmp/tmpea5ako6d.py\", line 32, in do_algebra\n    '+': operator.add,\n         ^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'add'\n",
+        "toks": 562,
+        "s": 51.64
+      },
+      {
+        "task_id": "HumanEval/161",
+        "passed": true,
+        "err": "",
+        "toks": 239,
+        "s": 20.92
+      },
+      {
+        "task_id": "HumanEval/163",
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpvvzbz6ve.py\", line 48, in <module>\n    check(generate_integers)\n  File \"/tmp/tmpvvzbz6ve.py\", line 45, in check\n    assertion(candidate(*inp), exp, 0)\n  File \"/tmp/tmpvvzbz6ve.py\", line 38, in assertion\n    assert exact_match\nAssertionError\n",
+        "toks": 2048,
+        "s": 121.19
+      }
+    ],
+    "mbpp_plus": [
+      {
+        "task_id": 14,
+        "passed": true,
+        "err": "",
+        "toks": 245,
+        "s": 15.28
+      },
+      {
+        "task_id": 61,
+        "passed": true,
+        "err": "",
+        "toks": 1089,
+        "s": 58.43
+      },
+      {
+        "task_id": 67,
+        "passed": true,
+        "err": "",
+        "toks": 570,
+        "s": 31.24
+      },
+      {
+        "task_id": 71,
+        "passed": true,
+        "err": "",
+        "toks": 588,
+        "s": 32.54
+      },
+      {
+        "task_id": 74,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmp0ddiavwm.py\", line 42, in <module>\n    assertion(is_samepatterns(*inp), exp, 0)\n  File \"/tmp/tmp0ddiavwm.py\", line 36, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: False, exp: True\n",
+        "toks": 1056,
+        "s": 56.27
+      },
+      {
+        "task_id": 75,
+        "passed": true,
+        "err": "",
+        "toks": 144,
+        "s": 9.31
+      },
+      {
+        "task_id": 86,
+        "passed": true,
+        "err": "",
+        "toks": 1662,
+        "s": 93.2
+      },
+      {
+        "task_id": 95,
+        "passed": true,
+        "err": "",
+        "toks": 91,
+        "s": 5.99
+      },
+      {
+        "task_id": 96,
+        "passed": true,
+        "err": "",
+        "toks": 156,
+        "s": 10.18
+      },
+      {
+        "task_id": 99,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpw7lys1fq.py\", line 38, in <module>\n    assertion(decimal_to_binary(*inp), exp, 0)\n  File \"/tmp/tmpw7lys1fq.py\", line 32, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: , exp: -101\n",
+        "toks": 241,
+        "s": 14.87
+      },
+      {
+        "task_id": 101,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmprf1ojvo0.py\", line 32, in <module>\n    assertion(kth_element(*inp), exp, 0)\n  File \"/tmp/tmprf1ojvo0.py\", line 26, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: 5, exp: 3\n",
+        "toks": 178,
+        "s": 11.83
+      },
+      {
+        "task_id": 113,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmp8xy5csq7.py\", line 34, in <module>\n    assertion(check_integer(*inp), exp, 0)\n  File \"/tmp/tmp8xy5csq7.py\", line 28, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: False, exp: None\n",
+        "toks": 580,
+        "s": 31.93
+      },
+      {
+        "task_id": 118,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpzdom7_1a.py\", line 32, in <module>\n    assertion(string_to_list(*inp), exp, 0)\n  File \"/tmp/tmpzdom7_1a.py\", line 26, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: [], exp: ['']\n",
+        "toks": 123,
+        "s": 7.89
+      },
+      {
+        "task_id": 128,
+        "passed": true,
+        "err": "",
+        "toks": 171,
+        "s": 11.29
+      },
+      {
+        "task_id": 133,
+        "passed": true,
+        "err": "",
+        "toks": 107,
+        "s": 6.91
+      },
+      {
+        "task_id": 139,
+        "passed": true,
+        "err": "",
+        "toks": 138,
+        "s": 8.87
+      },
+      {
+        "task_id": 141,
+        "passed": true,
+        "err": "",
+        "toks": 70,
+        "s": 4.79
+      },
+      {
+        "task_id": 142,
+        "passed": true,
+        "err": "",
+        "toks": 353,
+        "s": 18.84
+      },
+      {
+        "task_id": 165,
+        "passed": true,
+        "err": "",
+        "toks": 555,
+        "s": 29.62
+      },
+      {
+        "task_id": 168,
+        "passed": true,
+        "err": "",
+        "toks": 141,
+        "s": 8.41
+      },
+      {
+        "task_id": 171,
+        "passed": true,
+        "err": "",
+        "toks": 129,
+        "s": 7.45
+      },
+      {
+        "task_id": 278,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpimxo7ux0.py\", line 37, in <module>\n    assertion(count_first_elements(*inp), exp, 0)\n  File \"/tmp/tmpimxo7ux0.py\", line 31, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: 0, exp: 5\n",
+        "toks": 465,
+        "s": 24.28
+      },
+      {
+        "task_id": 279,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpxxn1oty9.py\", line 30, in <module>\n    assertion(is_num_decagonal(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^\nNameError: name 'is_num_decagonal' is not defined\n",
+        "toks": 2048,
+        "s": 90.99
+      },
+      {
+        "task_id": 285,
+        "passed": true,
+        "err": "",
+        "toks": 363,
+        "s": 18.24
+      },
+      {
+        "task_id": 293,
+        "passed": true,
+        "err": "",
+        "toks": 1551,
+        "s": 82.45
+      },
+      {
+        "task_id": 392,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpoza4n817.py\", line 30, in <module>\n    assertion(get_max_sum(*inp), exp, 0)\n              ^^^^^^^^^^^\nNameError: name 'get_max_sum' is not defined\n",
+        "toks": 2048,
+        "s": 87.64
+      },
+      {
+        "task_id": 425,
+        "passed": true,
+        "err": "",
+        "toks": 143,
+        "s": 7.15
+      },
+      {
+        "task_id": 426,
+        "passed": true,
+        "err": "",
+        "toks": 99,
+        "s": 4.89
+      },
+      {
+        "task_id": 428,
+        "passed": true,
+        "err": "",
+        "toks": 407,
+        "s": 20.99
+      },
+      {
+        "task_id": 436,
+        "passed": true,
+        "err": "",
+        "toks": 141,
+        "s": 6.98
+      },
+      {
+        "task_id": 440,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpi8k5nwc6.py\", line 49, in <module>\n    assertion(find_adverb_position(*inp), exp, 0)\n  File \"/tmp/tmpi8k5nwc6.py\", line 43, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: None, exp: (0, 13, 'unfortunately')\n",
+        "toks": 1019,
+        "s": 59.57
+      },
+      {
+        "task_id": 470,
+        "passed": true,
+        "err": "",
+        "toks": 201,
+        "s": 10.85
+      },
+      {
+        "task_id": 471,
+        "passed": true,
+        "err": "",
+        "toks": 997,
+        "s": 58.06
+      },
+      {
+        "task_id": 473,
+        "passed": true,
+        "err": "",
+        "toks": 512,
+        "s": 26.57
+      },
+      {
+        "task_id": 555,
+        "passed": true,
+        "err": "",
+        "toks": 158,
+        "s": 9.12
+      },
+      {
+        "task_id": 557,
+        "passed": true,
+        "err": "",
+        "toks": 122,
+        "s": 7.08
+      },
+      {
+        "task_id": 559,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpv4j9_zuv.py\", line 43, in <module>\n    assertion(max_sub_array_sum(*inp), exp, 0)\n  File \"/tmp/tmpv4j9_zuv.py\", line 37, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: -1, exp: 0\n",
+        "toks": 771,
+        "s": 46.11
+      },
+      {
+        "task_id": 581,
+        "passed": true,
+        "err": "",
+        "toks": 355,
+        "s": 18.1
+      },
+      {
+        "task_id": 585,
+        "passed": true,
+        "err": "",
+        "toks": 146,
+        "s": 7.74
+      },
+      {
+        "task_id": 589,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpr_ahzkqo.py\", line 36, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n  File \"/tmp/tmpr_ahzkqo.py\", line 30, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: [49, 64, 81, 100], exp: [64, 81, 100]\n",
+        "toks": 310,
+        "s": 15.79
+      },
+      {
+        "task_id": 592,
+        "passed": true,
+        "err": "",
+        "toks": 312,
+        "s": 16.33
+      },
+      {
+        "task_id": 593,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpw74_sz27.py\", line 32, in <module>\n    assertion(removezero_ip(*inp), exp, 0)\n  File \"/tmp/tmpw74_sz27.py\", line 26, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: 0.0.0.0, exp: 0...\n",
+        "toks": 239,
+        "s": 11.66
+      },
+      {
+        "task_id": 598,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmp4oxp484x.py\", line 38, in <module>\n    assertion(armstrong_number(*inp), exp, 0)\n  File \"/tmp/tmp4oxp484x.py\", line 32, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: False, exp: True\n",
+        "toks": 197,
+        "s": 9.32
+      },
+      {
+        "task_id": 602,
+        "passed": true,
+        "err": "",
+        "toks": 215,
+        "s": 10.98
+      },
+      {
+        "task_id": 614,
+        "passed": true,
+        "err": "",
+        "toks": 238,
+        "s": 15.65
+      },
+      {
+        "task_id": 632,
+        "passed": true,
+        "err": "",
+        "toks": 111,
+        "s": 5.9
+      },
+      {
+        "task_id": 633,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/tmpdevfcz5f.py\", line 36, in <module>\n    assertion(pair_xor_Sum(*inp), exp, 0)\n  File \"/tmp/tmpdevfcz5f.py\", line 30, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\nAssertionError: out: 235, exp: 202\n",
+        "toks": 1174,
+        "s": 47.4
+      },
+      {
+        "task_id": 635,
+        "passed": true,
+        "err": "",
+        "toks": 191,
+        "s": 13.34
+      }
+    ],
+    "agent_bench": [
+      {
+        "task_id": "agent_01_lru_ttl",
+        "category": "bugfix",
+        "passed": true,
+        "turns": 6,
+        "tool_calls": 7,
+        "tool_errors": 1,
+        "finished_clean": true,
+        "elapsed_s": 114.58,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_02_interval_merge",
+        "category": "bugfix",
+        "passed": true,
+        "turns": 6,
+        "tool_calls": 7,
+        "tool_errors": 0,
+        "finished_clean": true,
+        "elapsed_s": 281.71,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_03_expr_eval",
+        "category": "feature",
+        "passed": true,
+        "turns": 7,
+        "tool_calls": 7,
+        "tool_errors": 1,
+        "finished_clean": true,
+        "elapsed_s": 368.2,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_04_topo_cycle",
+        "category": "bugfix",
+        "passed": true,
+        "turns": 6,
+        "tool_calls": 7,
+        "tool_errors": 1,
+        "finished_clean": true,
+        "elapsed_s": 114.58,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_05_csv_parser",
+        "category": "bugfix",
+        "passed": true,
+        "turns": 7,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "finished_clean": true,
+        "elapsed_s": 189.64,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_06_multi_file_config",
+        "category": "multifile",
+        "passed": true,
+        "turns": 5,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "finished_clean": true,
+        "elapsed_s": 58.79,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_07_rate_limiter",
+        "category": "bugfix",
+        "passed": true,
+        "turns": 5,
+        "tool_calls": 6,
+        "tool_errors": 0,
+        "finished_clean": true,
+        "elapsed_s": 213.69,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_08_semver_sort",
+        "category": "feature",
+        "passed": true,
+        "turns": 6,
+        "tool_calls": 7,
+        "tool_errors": 0,
+        "finished_clean": true,
+        "elapsed_s": 218.75,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_09_trie_wildcard",
+        "category": "feature",
+        "passed": true,
+        "turns": 5,
+        "tool_calls": 6,
+        "tool_errors": 0,
+        "finished_clean": true,
+        "elapsed_s": 123.59,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_10_patch_applier",
+        "category": "bugfix",
+        "passed": true,
+        "turns": 5,
+        "tool_calls": 6,
+        "tool_errors": 0,
+        "finished_clean": true,
+        "elapsed_s": 183.25,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_11_sql_where",
+        "category": "feature",
+        "passed": true,
+        "turns": 7,
+        "tool_calls": 8,
+        "tool_errors": 0,
+        "finished_clean": true,
+        "elapsed_s": 260.09,
+        "err_tail": ""
+      },
+      {
+        "task_id": "agent_12_json_patch",
+        "category": "bugfix",
+        "passed": true,
+        "turns": 7,
+        "tool_calls": 6,
+        "tool_errors": 1,
+        "finished_clean": true,
+        "elapsed_s": 361.46,
+        "err_tail": ""
+      }
+    ]
+  },
+  "server_cancels": 0,
+  "override_kv": []
+}

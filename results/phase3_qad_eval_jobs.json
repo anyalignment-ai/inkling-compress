@@ -1,0 +1,20 @@
+[
+  {
+    "name": "p3_qad_128e_ff1024_imatrix_q2k",
+    "model": "/vol/exports/qad_128e_ff1024_q2k/qad_128e_ff1024_q2k-imatrix_q2k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16
+  },
+  {
+    "name": "p3_qad_128e_ff1024_uncal_q2k",
+    "model": "/vol/exports/qad_128e_ff1024_q2k/qad_128e_ff1024_q2k-erisinky_q2k.gguf",
+    "effort": "low",
+    "he_limit": 64,
+    "mbpp_limit": 48,
+    "xlam_limit": 60,
+    "parallel": 16
+  }
+]

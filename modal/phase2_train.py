@@ -311,12 +311,13 @@ def physically_drop_layers(model, drop_layers: list[int]):
     cfg.loop_layer_index_end = sum(1 for i in keep_idx if i < old_le)
     cfg.layer_types = new_layer_types
     cfg.local_layer_ids = [i for i, t in enumerate(new_layer_types) if t == "hybrid_sliding"]
+    prev_lc = getattr(cfg, "loop_config", None) or {}
     cfg.loop_config = {
         "core_start": cfg.loop_layer_index_start,
         "core_end": cfg.loop_layer_index_end,
         "num_passes": cfg.loop_num_passes,
         "gate_rank": cfg.loop_gate_rank,
-        "is_varloop": False,
+        "is_varloop": bool(prev_lc.get("is_varloop", getattr(cfg, "is_varloop", False))),
     }
 
 

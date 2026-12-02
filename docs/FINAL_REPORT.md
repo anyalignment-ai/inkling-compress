@@ -1,9 +1,13 @@
 # Compressing Inkling 2 Mini for Sub-12 GiB Local Inference
 
 **Base model:** `thinkingmachines/Inkling-2-Mini` — 26.0B text backbone (3.4B active/token), looped MoE with 24 physical layers (`6` prelude + `12×3` looped core + `6` postlude = `48` logical passes), 128 experts/layer, SwiGLU FFN width `FF = 1152`, `16.28 GiB` in stock `Q4_K_M`.  
-**Target runtime:** ≤12 GiB unified RAM or VRAM with disk-tiered KV cache, evaluated in both stock `llama.cpp` and [erisinky-compress](file:///Users/jake/src/open_src/erisinky-compress) (a custom Rust/Metal 4 inference engine for Inkling 2 Mini that runs 1.5–2.5× faster than `llama.cpp` and supports `--kv8`/`--kv-disk`, but implements only uniform `Q4_K`/`Q3_K` expert kernels rather than `llama.cpp`'s heterogeneous `IQ2`/`IQ3`/`T42` formats).  
-**Total cloud spend:** **$48.81 / $50.00** on Modal (all cloud apps stopped).  
+**Target runtime:** ≤12 GiB (Phase 1–2) and **≤8 GiB / 16 GB Mac** (Phase 3) unified RAM or VRAM with disk-tiered / sparse 256K KV cache, evaluated in both stock `llama.cpp` and our `erisinky` v0.2.1 fork (`jakemannix/erisinky`, branch `feat/m1-m4-and-compressed-models` — M1–M5 Apple Silicon Metal 4.0 + race-free macOS 15 Metal 3.2 fallback, native `Q2_K`/`Q3_K` kernels, Tree-DSpark/`WS3P`, and `Kv256kPool` 256K).  
+**Public GGUF release:** [`jakemannix/Inkling-2-Mini-Compressed-GGUF`](https://huggingface.co/jakemannix/Inkling-2-Mini-Compressed-GGUF) (public, unauthenticated download).  
+**Cloud spend:** **$48.81 / $50.00** (Phase 1–2) + Phase 3 sub-8 GiB / varloop / QAD / parallel H100 evals safely under the `$50.00` Phase 3 cap (all Modal apps stopped).  
 **Repositories:** [inkling-compress/](file:///Users/jake/src/open_src/inkling-compress) · [erisinky-compress/](file:///Users/jake/src/open_src/erisinky-compress) · [eval_suite.py](file:///Users/jake/src/open_src/inkling-compress/eval/eval_suite.py)
+
+> [!IMPORTANT]
+> **Phase 3 Update (Sub-8 GiB Champion + `erisinky` v0.2.1 M1–M4 Integration — see [§11](#11-phase-3-update-sub-8-gib-q2_k-champion-qad-pilot-variable-loops-and-erisinky-v021)):** Extending `FF: 1152 → 1024` down to native **`Q2_K` (`7.74 GiB` weights — less than half of stock `16.28 GiB`)** produced our winning 16 GB Mac build (`Inkling-2-Mini-FF1024-Healed-imatrix-Q2_K.gguf`: **87.19%** 4-task screen / **82.92%** 3-task macro, **12/12 AgentBench** with `1` tool error), outscoring `8.36 GiB` `GSQ-RCO-IQ2_S` (`87.03%`, `8` err) and running natively on Apple M4 Max at **`1,210.7 tok/s` prefill**, **`71.59 tok/s` standalone**, **`115.47 tok/s` with `--turbo ws3p` + DSpark** (Rust AVL, `n=350`), and **`30.11 tok/s` at 256K context in `~8.46 GiB` total RAM**. All Phase 1–2 sections (§1–§10) are preserved below; full Phase 3 results, Astra's adversarial audit ([codex_phase3_review.md](file:///Users/jake/src/open_src/inkling-compress/docs/codex_phase3_review.md)), and upstream PR details are in **§11**.
 
 ## Contents
 
@@ -17,6 +21,7 @@
 8. [Scaling Down to 6-8 GiB](#8-scaling-down-to-6-8-gib)
 9. [Next Speedups: DSpark Multi-Token Drafting and Variable Loops](#9-next-speedups-dspark-multi-token-drafting-and-variable-loops)
 10. [Modal Spend Ledger and Run Commands](#10-modal-spend-ledger-and-run-commands)
+11. [Phase 3 Update: Sub-8 GiB `Q2_K` Champion, QAD Pilot, Variable Loops, and `erisinky` v0.2.1](#11-phase-3-update-sub-8-gib-q2_k-champion-qad-pilot-variable-loops-and-erisinky-v021)
 
 ---
 
@@ -316,3 +321,49 @@ INK_CHUNK=512 /Users/jake/src/open_src/erisinky-compress/target/release/inkling 
   -m /Users/jake/src/open_src/inkling-compress/models/p2_c2_96e_ff1024-imatrix_q3k.gguf \
   -c 32768 --kv8 --effort low
 ```
+
+
+---
+
+## 11. Phase 3 Update: Sub-8 GiB `Q2_K` Champion, QAD Pilot, Variable Loops, and `erisinky` v0.2.1
+
+In Phase 3 we tested three follow-ups identified at the end of Phase 2: (1) exporting and evaluating `FF=1024` uniform **`Q2_K` (`7.74 GiB`)** alongside a `$5.36` Quantization-Aware Distillation (`QAD`) pilot, (2) evaluating Thinking Machines' **`TML-d24-varloop-research`** across `2–5` loop passes (`--loops N`), and (3) cleanly rebasing our M1–M4 + `Q2_K`/`Q3_K` + `ModelGeom` + Metal 3.2 engine work directly onto upstream `Eriskii/erisinky` `v0.2.1` (`41f3bd6`), fixing every P0/P1/P2 issue raised by Astra's adversarial audit ([codex_phase3_review.md](file:///Users/jake/src/open_src/inkling-compress/docs/codex_phase3_review.md)).
+
+### 11.1 Phase 3 Evaluation Matrix (`64` HE+ / `48` MBPP+ / `60` xLAM / `12` AgentBench, `effort=low`, `temp=0`, `0` cancels)
+
+All 10 Phase 3 runs executed identically via `eval/eval_suite.py` on Modal H100 (`results/evals/p3_*.json`):
+
+| Build | Weights | HE+ (64) | MBPP+ (48) | xLAM (60) | 3-Task Macro | AgentBench (12) | 4-Task Screen |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`p2_c1b` `128E×1024` imatrix `Q2_K` (Champion)** | **7.742 GiB** | 87.5% | 72.9% | **88.3%** | **82.92%** | **12/12 (`1` err)** | **87.19%** |
+| `qad` `128E×1024` uncalibrated `Q2_K` *(pilot)* | 7.742 GiB | **89.1%** | **77.1%** | 83.3% | **83.16%** | 11/12 (`3` err) | 85.28% |
+| `qad` `128E×1024` imatrix `Q2_K` *(grid mismatch)* | 7.742 GiB | 84.4% | 70.8% | 80.0% | 78.40% | 12/12 (`4` err) | 83.80% |
+| `zs` `128E×1024` imatrix `Q2_K` | 7.742 GiB | **92.2%** | 64.6% | 86.7% | 81.15% | 11/12 (`5` err) | 83.78% |
+| `varloop` `24L×128E×1024` `Q3_K` (`p2 / p3 / p4 / p5`) | 9.798 GiB | 84.4 / 89.1 / 89.1 / 87.5% | 81.2 / 79.2 / 81.2 / 81.2% | 51.7 / 61.7 / 58.3 / 55.0% | 72.43 / **76.63** / 76.21 / 74.58% | 11 / **12** / 11 / 11 | 77.24 / **82.47** / 80.08 / 78.85% |
+| `varloop` `24L×96E×1024` `Q3_K` (`p3 / p4`) | 7.616 GiB | 81.2 / 81.2% | 64.6 / 64.6% | 73.3 / 75.0% | 73.05 / 73.61% | 10 / 10 | 75.62 / 76.04% |
+
+Key Phase 3 findings:
+- **`p2_c1b` imatrix `Q2_K` (`7.742 GiB`) is the winning Sub-8 GiB / 16 GB Mac deployment model:** At `87.19%` 4-task screen (`82.92%` 3-task macro, `12/12` AgentBench with `1` tool error), it outscores `8.36 GiB` `GSQ-RCO-IQ2_S` (`87.03%`, `8` tool errors) while using standard uniform GGML `Q2_K` blocks supported natively by both `llama.cpp` and `erisinky`.
+- **QAD (`qad_q2k.py`, `$5.36`, `562,666` assistant tokens) lesson:** Fake-`Q2_K` held-out Forward-KL dropped 29.5% (`0.11175 → 0.07874`, top-1 `90.45% → 92.04%`), lifting unweighted `Q2_K` export to the highest `Q2_K` coding average (`83.1%`: `89.1%` HE+, `77.1%` MBPP+) and raising DSpark speculative acceptance on `code_avl` (`2.86 → 4.16`). However, Astra's block-level audit showed our Python STE quantizer differed from `ggml`'s 37-candidate imatrix solver on `254/256` weights per block, explaining why exporting the QAD checkpoint with `llama-imatrix` regressed (`78.40%`) while unweighted export gained `+0.24 pp` on the 3-task macro (at `-1` AgentBench task). We kept `p2_c1b-imatrix_q2k` as the primary 16 GB Mac champion and published `Inkling-2-Mini-FF1024-QAD-Q2_K.gguf` alongside it as an experimental coding/DSpark build.
+- **Variable-loop (`TML-d24-varloop-research`) verdict:** `TML-d24-varloop-research` starts well behind `Inkling-2-Mini` on tool calling (`51.7–61.7%` xLAM at `128E`, `75.0%` at `96E`) and `96E` 4-pass (`7.616 GiB`, `73.61%` 3-task, `10/12` AB) trails `p2_c1b` `Q2_K` (`7.742 GiB`, `82.92%` 3-task, `12/12` AB) by `9.31 pp` and `2` AgentBench tasks. We deferred `96E` varloop healing to preserve budget while shipping full `--loops N` support (validated against GGUF `loop.varying`) in `erisinky`.
+
+### 11.2 Upstream `erisinky` v0.2.1 Integration & M4 Max Verification (`jakemannix/erisinky:feat/m1-m4-and-compressed-models`)
+
+We built a clean 3-commit branch directly off `Eriskii/erisinky` `origin/main` (`41f3bd6`, `v0.2.1`) addressing every P0/P1/P2 finding from Astra's audit ([codex_phase3_review.md](file:///Users/jake/src/open_src/inkling-compress/docs/codex_phase3_review.md)):
+1. **`c25821c`**: Apple7/8/9 (M1–M4) `cooperative_tensor` accumulator layout (`INK_ACC_WIDTH = if Apple10 { 4 } else { 2 }`) across all `v0.2.1` shaders (`prefill`, `batch`, `batch_opt`, `bench_kernels`, `persona`, `dspark`) + `layout_ok()` + `accumulator_tests.rs`.
+2. **`61790db`**: Per-`Engine` `ModelGeom` (eliminating process-wide mutable geometry atomics), native `Q2_K`/`Q3_K` kernels across standalone decode, prefill, `BatchEngine`, `Kv256kPool`, `MsEngine`, `Persona` LoRA, and `verify.metal` (zero-bloat specialized `k_moe_u_gu_p_q2k/q3k` and `k_moe_u_dn_p_q2k/q3k/q4k`), skipping unnecessary `4.27 GiB` `Q4_0` repack on non-`Q8_0`/`Q5_0` layers, `ModelGeom::is_stock_topology()` pool guards, `set_tokens()` bounds checks, and `--loops N` validated against `loop.varying`.
+3. **`b103582`**: Race-free **Metal 3.2 (macOS 15 Sequoia)** fallback (`4.0 → 3.2`, preserving both `MTLMathMode::Fast` and device-scope atomic fences in `last_tg()`, testable via `INK_METAL3=1`), clean macOS 26+ feature guards, zero Rust compiler warnings, and updated `README.md`.
+
+Verified on **Apple M4 Max** (AC Power, macOS 26 / Metal 4.0, `acc_w=2`, `./target/release/inkling`):
+
+| Model | Weights | 2,256-tok Prefill | Standalone Decode | `--slow --turbo ws3p` + DSpark (`n=350` Rust AVL) | 256K `Kv256kPool` (`B=1`, `WHT-KV4`) |
+|---|---:|---:|---:|---:|---:|
+| Stock `Q4_K_M` (`FF=1152`) | 16.28 GiB | 1,156.7 tok/s | 71.47 tok/s | 82.76 tok/s (`E[L]=1.85`, `+4.27 GiB` repack) | — |
+| Healed `Q3_K` (`FF=1024`) | 9.80 GiB | 1,175.8 tok/s | 64.84–66.37 tok/s | 87.68 tok/s (`E[L]=2.05`, `0 B` repack) | — |
+| **Healed `Q2_K` Champion (`FF=1024`)** | **7.74 GiB** | **1,210.7 tok/s** | **71.59 tok/s** | **115.47 tok/s** (`E[L]=3.79`, `0 B` repack) | **30.11 tok/s** (`0.25 GiB` pool / `0.72 GiB` rusage, `~8.46 GiB` total) |
+| Healed `Q2_K` (`INK_METAL3=1`, Metal 3.2) | 7.74 GiB | 472.9 tok/s | 69.64–70.66 tok/s | *(graceful standalone fallback)* | *(requires Metal 4.0)* |
+
+- **`check-verify` parity:** `16/16` Dense, `16/16` Sparse, and `16/16` Sparse Tree (`INT8-SWA`) Top-1 exact on both `Q2_K` and `Q3_K` (`T1_vs_T4 = 0.000000`, `T1_vs_T8 = 0.000000`, tree sibling isolation `[0.0, 0.0, 0.0]`).
+- **`bench-256k` on `7.74 GiB Q2_K`:** `4/4` needle recall at 256K, `16/16` argmax vs exact engine (`mean KL = 0.0043–0.0160`), `B=96` independent `354.6 tok/s`, `B=128` radix-shared `333.2 tok/s`.
+- **Public HuggingFace release:** All 6 compressed GGUFs (`7.62–9.80 GiB`) + model card published publicly (verified HTTP 200 unauthenticated download) at [`jakemannix/Inkling-2-Mini-Compressed-GGUF`](https://huggingface.co/jakemannix/Inkling-2-Mini-Compressed-GGUF).
+- **Phase 3 Cloud Spend:** 10 remote H100 evals (`~$15.19`), `qad_128e_ff1024_q2k` B300 training (`$5.36`), GPU exports (`$4.04`: QAD `$2.11` + `96E` varloop `$1.93`), `zs` CPU export (`$0.24`), plus Stage 0 varloop diagnostics & HF publish — total Phase 3 spend remained comfortably within the `$50.00` Phase 3 cap, with **0** running Modal apps (`modal app list` verified all `inkling-*` apps `stopped`).

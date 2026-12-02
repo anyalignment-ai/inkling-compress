@@ -1,0 +1,82 @@
+{
+  "run_name": "qad_128e_ff1024_q2k",
+  "total_asst_toks": 562666,
+  "unique_seqs": 1956,
+  "history": [
+    {
+      "tag": "step0_bf16",
+      "q2k": false,
+      "asst_kl": 0.02514,
+      "proto_kl": 0.00418,
+      "asst_ppl": 1.3118,
+      "top1": 0.9555,
+      "s_ent": 0.3965,
+      "t_ent": 0.3691
+    },
+    {
+      "tag": "step0_q2k",
+      "q2k": true,
+      "asst_kl": 0.11175,
+      "proto_kl": 0.03571,
+      "asst_ppl": 1.4388,
+      "top1": 0.9045,
+      "s_ent": 0.4614,
+      "t_ent": 0.3691
+    },
+    {
+      "tag": "step55_q2k",
+      "q2k": true,
+      "asst_kl": 0.10806,
+      "proto_kl": 0.03077,
+      "asst_ppl": 1.439,
+      "top1": 0.9059,
+      "s_ent": 0.4798,
+      "t_ent": 0.3691
+    },
+    {
+      "tag": "step110_q2k",
+      "q2k": true,
+      "asst_kl": 0.09464,
+      "proto_kl": 0.02065,
+      "asst_ppl": 1.4199,
+      "top1": 0.9122,
+      "s_ent": 0.4677,
+      "t_ent": 0.3691
+    },
+    {
+      "tag": "final_bf16",
+      "q2k": false,
+      "asst_kl": 0.0454,
+      "proto_kl": 0.01109,
+      "asst_ppl": 1.3426,
+      "top1": 0.9369,
+      "s_ent": 0.4077,
+      "t_ent": 0.3691
+    },
+    {
+      "tag": "final_q2k",
+      "q2k": true,
+      "asst_kl": 0.07874,
+      "proto_kl": 0.01473,
+      "asst_ppl": 1.3961,
+      "top1": 0.9204,
+      "s_ent": 0.4525,
+      "t_ent": 0.3691
+    }
+  ],
+  "hf_dir": "/vol/runs/qad_128e_ff1024_q2k/hf",
+  "receipt": {
+    "timestamp": "2026-12-02T06:59:03Z",
+    "job_name": "qad_qad_128e_ff1024_q2k",
+    "gpu": "B300",
+    "seconds": 2339.21,
+    "estimated_usd": 5.3566,
+    "notes": "gpu=NVIDIA B300 SXM6 AC steps=220 asst=562666 q2k_KL=0.11175->0.07874 top1=0.9045->0.9204",
+    "metrics": {
+      "init_q2k_kl": 0.11175,
+      "final_q2k_kl": 0.07874,
+      "init_top1": 0.9045,
+      "final_top1": 0.9204
+    }
+  }
+}
