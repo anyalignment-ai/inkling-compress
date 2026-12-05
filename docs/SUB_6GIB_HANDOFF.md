@@ -1,6 +1,6 @@
 # Handoff: Sub-6 GiB (`Inkling-2-Mini`) Compression for 8 GB Cards
 
-> **Audience:** Cloud agents and contributors continuing work in `jakemannix/inkling-compress`.
+> **Audience:** Cloud agents and contributors continuing work in `anyalignment-ai/inkling-compress`.
 > **Last updated:** 2026-12-05
 > **Live HF release (12–16 GB models):** [`jakemannix/Inkling-2-Mini-Compressed-GGUF`](https://huggingface.co/jakemannix/Inkling-2-Mini-Compressed-GGUF)
 > **Fast Apple Silicon runtime fork:** [`jakemannix/erisinky`](https://github.com/jakemannix/erisinky) (`feat/m1-m4-and-compressed-models`, at `b103582`)
@@ -157,7 +157,7 @@ In `tools/varloop/train_varloop_grpo.py`, `djkz` independently landed on the **e
 
 ## 7. Key Files & Modal Volume Map
 
-### Repo files (`jakemannix/inkling-compress`)
+### Repo files (`anyalignment-ai/inkling-compress`)
 - **Cloud training & export (`modal/`):**
   - `modal/common.py` — Modal volume `inkling-compress-vol`, image `cuda_llama_image`, pricing `estimate_usd`, secret `huggingface`
   - `modal/antiloop_tune_dense.py` — **Primary `v2` frozen-expert attention/knob + anti-loop trainer** (softcap-exact parity check, `Q2_K` + generic `gguf.quants.dequantize`, deferred CPU batch export)
