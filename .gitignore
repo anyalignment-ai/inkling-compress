@@ -9,6 +9,15 @@ eval/benchmarks/*.jsonl
 
 # Runtime logs and caches
 results/evals/*.server.log
+results/antiloop/rung0a/
+results/antiloop/rung0a_neutral/
+results/antiloop/rung0b/
+results/antiloop/neutral_prompts/
+results/antiloop/loop_segments.json
+results/swebench_ikv/polyglot_*/
+results/swebench_ikv/probe_*/
+results/swebench_ikv/smoke_*/
+results/deepswe/
 __pycache__/
 *.pyc
 .DS_Store
